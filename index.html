@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studio 217 — AI Automation for Modern Business</title>
-<meta name="description" content="Studio 217 builds custom AI agents that automate your operations. From customer service to booking systems, we turn repetitive work into intelligent workflows.">
+<title>Studio217 — AI Automation for the Travel Industry</title>
+<meta name="description" content="Studio217 builds intelligent travel automation tools. From automatic check-ins to hotel credit card authorizations, we handle the repetitive work so your travel team can focus on what matters.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -123,9 +123,6 @@ nav .container {
   margin-bottom: 24px;
   background: linear-gradient(135deg, var(--white) 0%, var(--text-muted) 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 .hero h1 em {
   font-style: normal;
@@ -137,483 +134,312 @@ nav .container {
   max-width: 600px; margin: 0 auto 48px;
   line-height: 1.8; letter-spacing: 0.2px;
 }
-.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-.btn-primary {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-  background-size: 200% 200%;
-  color: var(--white);
-  padding: 16px 36px; border-radius: 10px; font-size: 1rem;
-  font-weight: 600; text-decoration: none; border: none; cursor: pointer;
-  transition: all 0.35s cubic-bezier(.25,.8,.25,1);
-  display: inline-flex; align-items: center; gap: 8px;
-  animation: nav-shimmer 3s ease infinite;
-}
-.btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 40px var(--accent-glow); }
-.btn-secondary {
-  background: transparent; color: var(--text);
-  padding: 16px 36px; border-radius: 10px; font-size: 1rem;
-  font-weight: 600; text-decoration: none;
-  border: 1px solid var(--border); transition: all 0.35s cubic-bezier(.25,.8,.25,1);
-}
-.btn-secondary:hover { border-color: var(--accent-light); background: linear-gradient(135deg, rgba(108,92,231,.08), rgba(108,92,231,.15)); }
-
-/* ═══ STATS BAR ═══ */
-.stats-bar {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 1px; background: var(--border);
-  border: 1px solid var(--border); border-radius: var(--radius);
-  overflow: hidden; margin-top: -60px; position: relative; z-index: 2;
-}
-.stat {
-  background: var(--bg-card); padding: 36px 24px; text-align: center;
-}
-.stat-number {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 2.4rem; font-weight: 700; color: var(--white);
-  margin-bottom: 4px;
-}
-.stat-number span { color: var(--accent-light); }
-.stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
 
 /* ═══ SERVICES ═══ */
-.section-label {
-  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px;
-  color: var(--accent-light); font-weight: 600; margin-bottom: 16px;
-}
-.section-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700; letter-spacing: -1px; margin-bottom: 16px;
-}
-.section-subtitle {
-  font-size: 1.1rem; color: var(--text-muted);
-  max-width: 600px; line-height: 1.7;
-}
 .services-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 24px; margin-top: 64px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-top: 64px;
 }
 .service-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 40px 32px;
-  transition: all 0.3s;
-  position: relative; overflow: hidden;
+  transition: all 0.4s cubic-bezier(.25,.8,.25,1);
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, var(--accent-glow) 0%, var(--green-glow) 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
 }
 .service-card:hover {
+  transform: translateY(-8px);
   border-color: var(--accent);
-  background: var(--bg-card-hover);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px var(--accent-glow);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
 }
-.service-icon {
-  width: 56px; height: 56px;
-  background: var(--accent-glow);
-  border-radius: 14px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.6rem; margin-bottom: 24px;
+.service-card:hover::before {
+  opacity: 0.1;
+}
+.service-card > * {
+  position: relative;
+  z-index: 1;
+}
+.service-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-light);
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+.service-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 24px;
+  display: block;
 }
 .service-card h3 {
-  font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; color: var(--white);
-}
-.service-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
-.service-tag {
-  display: inline-block; margin-top: 20px;
-  padding: 6px 14px; border-radius: 6px;
-  font-size: 0.75rem; font-weight: 600;
-  background: var(--green-glow); color: var(--green);
-}
-
-/* ═══ HOW IT WORKS ═══ */
-.how-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 48px; margin-top: 64px;
-}
-.how-step {
-  position: relative; padding-left: 0; text-align: center;
-}
-.step-num {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 4rem; font-weight: 800;
-  color: var(--accent-glow); line-height: 1; margin-bottom: 16px;
-  background: linear-gradient(180deg, var(--accent) 0%, transparent 80%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
 }
-.how-step h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; color: var(--white); }
-.how-step p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
-
-/* ═══ USE CASES ═══ */
-.cases-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  gap: 24px; margin-top: 64px;
+.service-card p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
 }
-.case-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 40px;
-  display: flex; gap: 24px; align-items: flex-start;
-  transition: all 0.3s;
+.service-features {
+  list-style: none;
+  padding: 0;
 }
-.case-card:hover { border-color: var(--accent); }
-.case-icon { font-size: 2rem; flex-shrink: 0; }
-.case-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: var(--white); }
-.case-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
-.case-result {
-  margin-top: 12px; padding: 8px 14px;
-  background: var(--green-glow); border-radius: 6px;
-  color: var(--green); font-size: 0.8rem; font-weight: 600;
-  display: inline-block;
-}
-
-/* ═══ PRICING ═══ */
-.pricing-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 24px; margin-top: 64px;
-}
-.price-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 40px 32px;
+.service-features li {
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding-left: 20px;
   position: relative;
-  transition: all 0.3s;
+  font-size: 0.9rem;
 }
-.price-card.featured {
-  border-color: var(--accent);
-  background: linear-gradient(180deg, rgba(108,92,231,0.08) 0%, var(--bg-card) 100%);
+.service-features li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--accent-light);
 }
-.price-card.featured::before {
-  content: 'MOST POPULAR';
-  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-  background: var(--accent); color: var(--white);
-  padding: 4px 16px; border-radius: 100px;
-  font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
-}
-.price-tier {
-  font-size: 0.85rem; font-weight: 600; color: var(--accent-light);
-  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
-}
-.price-amount {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 3rem; font-weight: 800; color: var(--white);
-  margin-bottom: 4px;
-}
-.price-amount span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
-.price-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 28px; }
-.price-features { list-style: none; margin-bottom: 32px; }
-.price-features li {
-  padding: 10px 0; border-bottom: 1px solid var(--border);
-  font-size: 0.9rem; color: var(--text-muted);
-  display: flex; align-items: center; gap: 10px;
-}
-.price-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
-.price-btn {
-  display: block; width: 100%; text-align: center;
-  padding: 14px; border-radius: 10px; font-weight: 600;
-  text-decoration: none; font-size: 0.95rem; transition: all 0.3s;
-}
-.price-btn.primary { background: var(--accent); color: var(--white); }
-.price-btn.primary:hover { background: var(--accent-light); }
-.price-btn.outline {
-  background: transparent; color: var(--text);
+
+/* ═══ STATS ═══ */
+.stats {
+  background: var(--bg-card);
   border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 48px;
+  margin: 64px 0;
 }
-.price-btn.outline:hover { border-color: var(--accent); color: var(--accent-light); }
-
-/* ═══ CTA ═══ */
-.cta-section {
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 40px;
   text-align: center;
-  background: linear-gradient(180deg, var(--bg) 0%, rgba(108,92,231,0.05) 50%, var(--bg) 100%);
 }
-.cta-section .section-title { max-width: 700px; margin: 0 auto 16px; }
+.stat h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 8px;
+  letter-spacing: -1px;
+}
+.stat p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
 
-/* ═══ CONTACT FORM ═══ */
-.contact-form {
-  max-width: 600px; margin: 0 auto;
-  display: flex; flex-direction: column; gap: 16px;
+/* ═══ PROCESS ═══ */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 32px;
+  margin-top: 64px;
 }
-.form-row { display: flex; gap: 16px; }
-.form-row input { flex: 1; }
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  width: 100%; padding: 16px 20px;
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: var(--radius-sm); color: var(--text);
-  font-family: 'Inter', sans-serif; font-size: 0.95rem;
-  outline: none; transition: border-color 0.2s;
+.process-step {
+  text-align: center;
 }
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-  border-color: var(--accent);
+.process-step h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 16px;
 }
-.contact-form input::placeholder,
-.contact-form textarea::placeholder {
-  color: var(--text-dim);
+.process-step p {
+  color: var(--text-muted);
+  line-height: 1.6;
 }
-.contact-form select { color: var(--text-dim); appearance: none; background-image: url("data:image/svg+xml,%3Csvg width='12' height='7' viewBox='0 0 12 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a87a0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 20px center; background-size: 12px 7px; padding-right: 40px; }
-.contact-form select option { background: var(--bg-card); color: var(--text); }
-.contact-form input[type="email"]:not(:placeholder-shown):invalid { border-color: #ff6b6b; }
-.contact-form textarea { resize: vertical; min-height: 120px; }
-@media (max-width: 600px) { .form-row { flex-direction: column; } }
 
 /* ═══ FOOTER ═══ */
 footer {
-  border-top: 1px solid var(--border);
-  padding: 48px 0;
   text-align: center;
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
 }
 .footer-logo {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 12px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 24px;
+  letter-spacing: -1px;
 }
-.footer-logo span { color: var(--accent-light); }
-footer p { color: var(--text-dim); font-size: 0.85rem; }
-footer a { color: var(--accent-light); text-decoration: none; }
+.footer-contact {
+  color: var(--accent-light);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
 
 /* ═══ RESPONSIVE ═══ */
-@media (max-width: 900px) {
-  .services-grid, .pricing-grid, .how-grid { grid-template-columns: 1fr; }
-  .cases-grid { grid-template-columns: 1fr; }
-  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 768px) {
   .nav-links { display: none; }
+  .hero { padding: 140px 0 100px; }
+  .hero h1 { font-size: 2.5rem; }
+  .hero p { font-size: 1.1rem; }
   section { padding: 80px 0; }
-  .hero { padding: 140px 0 80px; }
+  .service-card { padding: 32px 24px; }
+  .stats { padding: 32px 24px; }
+  .stats-grid { gap: 24px; }
 }
-
-/* ═══ ANIMATIONS ═══ */
-.reveal {
-  opacity: 0; transform: translateY(30px);
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal.visible { opacity: 1; transform: translateY(0); }
 </style>
 </head>
 <body>
-
-<!-- NAV -->
 <nav>
   <div class="container">
-    <a href="#" class="nav-logo">Studio <span>217</span></a>
+    <a href="/" class="nav-logo">STUDIO<span>217</span></a>
     <div class="nav-links">
-      <a href="#services">Services</a>
-      <a href="#how">How It Works</a>
-      <a href="#cases">Use Cases</a>
-      <a href="#contact" class="nav-cta">Contact</a>
+      <a href="#services">Products</a>
+      <a href="#process">How it Works</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Get Early Access</a>
     </div>
   </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
-  <div class="container hero-content">
-    <div class="hero-badge"><span class="dot"></span> Now accepting new clients</div>
-    <h1>We build AI agents<br>that <em>run your business</em></h1>
-    <p>Custom AI automation for travel, hospitality, e-commerce, and operations. We turn your repetitive tasks into intelligent systems that work 24/7.</p>
-    <div class="hero-buttons">
-      <a href="#contact" class="btn-primary">Get in Touch →</a>
-      <a href="#services" class="btn-secondary">See What We Build</a>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="dot"></div>
+        Now in early access  ·  studio217.ai
+      </div>
+      <h1>AI automation for the <em>travel industry</em></h1>
+      <p>Studio217 builds intelligent tools that handle the repetitive work — so your travel team can focus on what actually matters.</p>
     </div>
   </div>
 </section>
 
-<!-- STATS -->
-<div class="container">
-  <div class="stats-bar reveal">
-    <div class="stat">
-      <div class="stat-number">50<span>K+</span></div>
-      <div class="stat-label">Tasks Automated Monthly</div>
-    </div>
-    <div class="stat">
-      <div class="stat-number">85<span>%</span></div>
-      <div class="stat-label">Cost Reduction</div>
-    </div>
-    <div class="stat">
-      <div class="stat-number">24<span>/7</span></div>
-      <div class="stat-label">Agent Uptime</div>
-    </div>
-    <div class="stat">
-      <div class="stat-number">&lt;2<span>wk</span></div>
-      <div class="stat-label">Deployment Time</div>
-    </div>
-  </div>
-</div>
-
-<!-- SERVICES -->
 <section id="services">
   <div class="container">
-    <div class="section-label reveal">What We Build</div>
-    <h2 class="section-title reveal">AI agents that actually work.</h2>
-    <p class="section-subtitle reveal">Not chatbots. Real autonomous agents that handle complex, multi-step workflows end-to-end.</p>
+    <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 800; text-align: center; margin-bottom: 24px; color: var(--white);">Four tools. One integrated approach.</h2>
+    
     <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-icon">🤖</div>
-        <h3>Customer Service Agents</h3>
-        <p>AI that handles customer inquiries, processes requests, escalates intelligently, and learns from every interaction. Email, chat, and voice.</p>
-        <span class="service-tag">SAVES 40+ HOURS/WEEK</span>
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <span class="service-emoji">✈️</span>
+        <h3>AutoCheck</h3>
+        <p>Automatically checks in passengers the moment the window opens — across every major airline, every flight, every time.</p>
+        <ul class="service-features">
+          <li>American, Delta, United, Southwest + 7 more</li>
+          <li>Seat selection & boarding pass delivery</li>
+          <li>Google Sheets integration for your roster</li>
+          <li>Telegram alerts on every check-in</li>
+        </ul>
       </div>
-      <div class="service-card reveal">
-        <div class="service-icon">✈️</div>
-        <h3>Travel & Booking Automation</h3>
-        <p>Automated check-ins, flight tracking, hotel searches, itinerary management, and GDS integration. Built for travel agencies and TMCs.</p>
-        <span class="service-tag">500+ FLIGHTS MANAGED</span>
+
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <span class="service-emoji">💳</span>
+        <h3>AuthFlow</h3>
+        <p>Automates hotel credit card authorization requests — finds the right contact, sends the form, tracks replies, follows up automatically.</p>
+        <ul class="service-features">
+          <li>Auto-discovers hotel email addresses</li>
+          <li>Sends branded CC auth request emails</li>
+          <li>Tracks replies & escalates if no response</li>
+          <li>Hotel directory built & maintained automatically</li>
+        </ul>
       </div>
-      <div class="service-card reveal">
-        <div class="service-icon">📧</div>
-        <h3>Email & Communication Agents</h3>
-        <p>AI that reads, understands, drafts, and sends emails. Handles follow-ups, extracts data from attachments, and routes to the right team.</p>
-        <span class="service-tag">ZERO INBOX DELAY</span>
+
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <span class="service-emoji">🛫</span>
+        <h3>FlyPal</h3>
+        <p>Real-time flight tracking with shareable codes. Send a link — anyone can watch your flight live, no app required.</p>
+        <ul class="service-features">
+          <li>Live flight status & tracking</li>
+          <li>Shareable codes for clients & families</li>
+          <li>Telegram notifications on delays & gates</li>
+          <li>Available at flypal.app</li>
+        </ul>
       </div>
-      <div class="service-card reveal">
-        <div class="service-icon">📊</div>
-        <h3>Data Processing Pipelines</h3>
-        <p>Turn unstructured documents, PDFs, and spreadsheets into actionable data. Automated reporting, reconciliation, and anomaly detection.</p>
-        <span class="service-tag">99.5% ACCURACY</span>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon">🔄</div>
-        <h3>Workflow Orchestration</h3>
-        <p>Connect your existing tools — CRM, PMS, GDS, accounting — into one intelligent pipeline. No rip-and-replace, just smart glue.</p>
-        <span class="service-tag">INTEGRATES WITH EVERYTHING</span>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon">📱</div>
-        <h3>Telegram & WhatsApp Bots</h3>
-        <p>Deploy AI agents on the platforms your team already uses. Natural language commands, real-time alerts, and mobile-first workflows.</p>
-        <span class="service-tag">DEPLOY IN DAYS</span>
+
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <span class="service-emoji">🤖</span>
+        <h3>Foster AI</h3>
+        <p>The AI agent infrastructure behind all Studio217 products — available as a platform to build your own travel automations.</p>
+        <ul class="service-features">
+          <li>Connect to any airline or hotel system</li>
+          <li>Build custom automation workflows</li>
+          <li>Telegram, email & Sheets built-in</li>
+          <li>No code required</li>
+        </ul>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- HOW IT WORKS -->
-<section id="how" style="background: var(--bg-card);">
-  <div class="container">
-    <div class="section-label reveal" style="text-align:center;">Process</div>
-    <h2 class="section-title reveal" style="text-align:center;">From idea to production in 2 weeks.</h2>
-    <div class="how-grid">
-      <div class="how-step reveal">
-        <div class="step-num">01</div>
-        <h3>Discovery Call</h3>
-        <p>We map your workflows, identify automation opportunities, and estimate ROI. Free, no obligation, 30 minutes.</p>
-      </div>
-      <div class="how-step reveal">
-        <div class="step-num">02</div>
-        <h3>Build & Train</h3>
-        <p>Our engineers build your custom AI agent, connect it to your systems, and train it on your data and processes.</p>
-      </div>
-      <div class="how-step reveal">
-        <div class="step-num">03</div>
-        <h3>Deploy & Monitor</h3>
-        <p>We launch your agent, monitor performance, and continuously improve. You get a dashboard and 24/7 support.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- USE CASES -->
-<section id="cases">
-  <div class="container">
-    <div class="section-label reveal">Real Results</div>
-    <h2 class="section-title reveal">Built for industries that move fast.</h2>
-    <div class="cases-grid">
-      <div class="case-card reveal">
-        <div class="case-icon">🏨</div>
-        <div>
-          <h3>Hospitality & Hotels</h3>
-          <p>Automated guest communications, CC authorization collection, rate shopping, and reservation management. One agent replaces 3 hours of daily admin.</p>
-          <span class="case-result">↓ 75% manual email work</span>
+    <div class="stats">
+      <div class="stats-grid">
+        <div class="stat">
+          <h4>10+</h4>
+          <p>Airlines automated</p>
         </div>
-      </div>
-      <div class="case-card reveal">
-        <div class="case-icon">✈️</div>
-        <div>
-          <h3>Travel Agencies & TMCs</h3>
-          <p>Auto check-in across 15+ airlines, PNR intake from email/chat, queue monitoring, fare alerts, and boarding pass delivery.</p>
-          <span class="case-result">↓ 90% check-in failures</span>
+        <div class="stat">
+          <h4>24/7</h4>
+          <p>Always running</p>
         </div>
-      </div>
-      <div class="case-card reveal">
-        <div class="case-icon">🛒</div>
-        <div>
-          <h3>E-Commerce & Retail</h3>
-          <p>Order tracking agents, return processing, inventory alerts, customer Q&A bots, and multi-platform listing management.</p>
-          <span class="case-result">↑ 3x response speed</span>
+        <div class="stat">
+          <h4>100%</h4>
+          <p>Hands-free check-ins</p>
         </div>
-      </div>
-      <div class="case-card reveal">
-        <div class="case-icon">⚖️</div>
-        <div>
-          <h3>Professional Services</h3>
-          <p>Document intake and classification, appointment scheduling, client follow-ups, invoice processing, and compliance monitoring.</p>
-          <span class="case-result">↓ 60% admin overhead</span>
+        <div class="stat">
+          <h4>&lt;2s</h4>
+          <p>Avg. response time</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact" class="cta-section" style="padding: 120px 0;">
+<section id="process">
   <div class="container">
-    <div class="section-label reveal" style="text-align:center;">Contact</div>
-    <h2 class="section-title reveal" style="text-align:center;">Let's talk about your automation.</h2>
-    <p class="section-subtitle reveal" style="text-align:center; margin: 0 auto 48px;">Tell us about your business and what you'd like to automate. We'll get back to you within 24 hours.</p>
-    <form class="contact-form reveal" action="https://formsubmit.co/hello@studio217.ai" method="POST">
-      <input type="hidden" name="_subject" value="Studio 217 — New Inquiry">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://studio217.ai">
-      <div class="form-row">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email" placeholder="Email Address" required>
+    <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 800; text-align: center; margin-bottom: 64px; color: var(--white);">Built by people who actually know travel ops</h2>
+    
+    <div class="process-grid">
+      <div class="process-step">
+        <h4>01 • Connect your roster</h4>
+        <p>Link your Google Sheet with passenger details, booking references, and hotel names. That's your source of truth.</p>
       </div>
-      <input type="text" name="company" placeholder="Company Name">
-      <select name="interest">
-        <option value="" disabled selected>What are you interested in?</option>
-        <option value="Customer Service AI">Customer Service AI</option>
-        <option value="Travel & Booking Automation">Travel & Booking Automation</option>
-        <option value="Email Automation">Email Automation</option>
-        <option value="Data Processing">Data Processing</option>
-        <option value="Workflow Orchestration">Workflow Orchestration</option>
-        <option value="Telegram / WhatsApp Bots">Telegram / WhatsApp Bots</option>
-        <option value="Other">Other</option>
-      </select>
-      <textarea name="message" rows="4" placeholder="Tell us about your project or what you'd like to automate..."></textarea>
-      <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Send Message →</button>
-    </form>
+      
+      <div class="process-step">
+        <h4>02 • We go to work</h4>
+        <p>Our agents monitor check-in windows, find hotel contacts, send authorization requests, and track replies — all automatically.</p>
+      </div>
+      
+      <div class="process-step">
+        <h4>03 • You get notified</h4>
+        <p>Every action shows up in Telegram instantly. Boarding passes, auth confirmations, delays — you're always in the loop.</p>
+      </div>
+      
+      <div class="process-step">
+        <h4>04 • Sheet stays updated</h4>
+        <p>Every result writes back in real time. Seats, statuses, emails found — full audit trail, always current.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
+<footer id="contact">
   <div class="container">
-    <div class="footer-logo">Studio <span>217</span></div>
-    <p>&copy; 2026 Studio 217. AI Automation for Modern Business.<br>
-    <a href="mailto:hello@studio217.ai">hello@studio217.ai</a></p>
+    <div class="footer-logo">Let's Automate</div>
+    <div class="footer-contact">hello@studio217.ai</div>
   </div>
 </footer>
-
-<script>
-// Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('visible'), i * 80);
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-// Smooth nav background
-window.addEventListener('scroll', () => {
-  const nav = document.querySelector('nav');
-  nav.style.borderBottomColor = window.scrollY > 50 ? 'var(--border)' : 'transparent';
-});
-</script>
 
 </body>
 </html>
