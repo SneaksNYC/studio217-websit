@@ -7,7 +7,7 @@
 <title>Studio217 · Dates</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Caveat:wght@400..700&family=Shrikhand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Caveat:wght@400..700&family=Shrikhand&family=Gloria+Hallelujah&family=Schoolbell&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#faf7f2; --panel:#ffffff; --ink:#241d15; --muted:#6b6157; --line:#e8e1d5;
@@ -265,7 +265,7 @@
   <section id="mockups">
     <p class="eyebrow" style="font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px">fun concepts</p>
     <h2 class="mkTitle">It's a <em>Date.</em></h2>
-    <p class="mkLede">Playing the double meaning — the fruit and the romance. The format is a resealable stand-up zip pouch; six label moods, same Algerian Deglet Nour inside.</p>
+    <p class="mkLede">Playing the double meaning — the fruit and the romance — in a style like a kid drew every label: crayon, googly eyes, chalkboard. Resealable stand-up zip pouches, same Algerian Deglet Nour inside.</p>
 
     <div id="shelf">
       <div class="shelfWrap">
@@ -319,7 +319,7 @@
           <p class="pk-foot">produit d'algérie · تمر · 500 g</p>
         </div>
         <figcaption><b>The Perfect Date — flagship</b>
-        Kraft stand-up zip pouch, riso-print wordmark, sketch window with the branch and palm fronds. The premium/gift SKU — certified mr. right.</figcaption>
+        Kraft zip pouch drawn like a kid's paper bag: smiley sun, crayon palm with googly-eyed dates, an arrow that says "mr. right!" — signed deglet, age 5.</figcaption>
       </figure>
 
       <!-- 2 · First Date -->
@@ -360,7 +360,7 @@
           <p class="pk-foot">every love story starts somewhere</p>
         </div>
         <figcaption><b>First Date — intro sampler</b>
-        Coral zip pouch — the shy couple says "hi." Low-commitment trial size; also the wedding-favor format. May contain butterflies.</figcaption>
+        White-paper pouch in red and orange crayon — two dates holding stick hands under a scribbled heart. "hi." Trial size; also the wedding-favor format.</figcaption>
       </figure>
 
       <!-- 3 · Blind Date -->
@@ -389,7 +389,7 @@
           <p class="pk-foot">stuffed with… you'll see</p>
         </div>
         <figcaption><b>Blind Date — mystery box</b>
-        Matte-black zip pouch, a scribbled gold spotlight and one date in sunglasses. Assorted stuffed dates — you find out when you bite.</figcaption>
+        Chalkboard pouch: a big chalk "?", one date in sunglasses, "no peeking!!" Assorted stuffed dates — you find out when you bite.</figcaption>
       </figure>
 
       <!-- 4 · Date Night -->
@@ -435,7 +435,7 @@
           <p class="pk-foot">dates + dark chocolate dip · serves 2</p>
         </div>
         <figcaption><b>Date Night — gift duo</b>
-        Plum zip pouch for two: candlelight, clinking mint-tea glasses, chocolate dip included. Valentine's + Eid gifting crossover.</figcaption>
+        Crayon night sky with a crescent moon: two dates at a little table, candle between them, scribbled heart above. Valentine's + Eid gifting crossover.</figcaption>
       </figure>
 
       <!-- 5 · Long-Distance -->
@@ -1324,7 +1324,7 @@
   function boot(){
     if (started) return;
     started = true;
-    const loads = ['600 60px "Fraunces"', 'italic 600 60px "Fraunces"', '900 60px "Fraunces"', '500 60px "Caveat"', '400 60px "Shrikhand"']
+    const loads = ['600 60px "Fraunces"', 'italic 600 60px "Fraunces"', '900 60px "Fraunces"', '500 60px "Caveat"', '400 60px "Shrikhand"', '400 60px "Gloria Hallelujah"', '400 60px "Schoolbell"']
       .map(f => document.fonts.load(f).catch(() => {}));
     Promise.all(loads).then(() => {
       if (window.__paintFlats) __paintFlats();
@@ -1835,6 +1835,242 @@
       hand(ctx, W, H*.925, "pairs well with candlelight & bad rom-coms", "#c99a86", W*.036, .012);
       pouchFurniture(ctx, W, H);
       grainOv(ctx, W, H, .07);
+    };
+
+    // ── v7: "drawn by a kid" — crayon strokes, googly eyes, chalkboard, a sun
+    // with a face. REPLACES the v6 fronts above; same painters drive flats + 3D.
+    const CRAYON = ["#d63a2f", "#f28b1e", "#e8b321", "#4ca14e", "#2f6fc0", "#7b4fa6"];
+    function crayonLine(ctx, pts, color, w2, seed){
+      const rc = rcOf(ctx);
+      for (const pass of [[0, 0, .85], [1.5, 1.2, .35]]){
+        ctx.save(); ctx.globalAlpha = pass[2]; ctx.translate(pass[0], pass[1]);
+        rc.linearPath(pts, {stroke: color, strokeWidth: w2, roughness: 2.6, bowing: 2.6, seed: seed});
+        ctx.restore();
+      }
+    }
+    function crayonRect(ctx, x, y, w2, h2, color, seed){
+      crayonLine(ctx, [[x - 4, y], [x + w2 + 5, y], [x + w2, y + h2 + 4], [x, y + h2], [x + 2, y - 5]], color, 4.5, seed);
+    }
+    function crayonWash(ctx, W, H, color, alpha, seed){
+      const rc = rcOf(ctx);
+      ctx.save(); ctx.globalAlpha = alpha;
+      for (let y = -H*.04; y < H*1.04; y += H*.05){
+        rc.line(-W*.02, y, W*1.02, y + H*.02,
+          {stroke: color, strokeWidth: H*.032, roughness: 2.8, bowing: 3, seed: seed + Math.round(y)});
+      }
+      ctx.restore();
+    }
+    function crayonText(ctx, text, cx, cy, px, colors, seed){
+      ctx.font = px + 'px "Gloria Hallelujah", "Schoolbell", cursive';
+      ctx.textAlign = "left";
+      const total = ctx.measureText(text).width;
+      let x = cx - total/2, s = seed || 1;
+      const rnd = () => (s = (s*9301 + 49297) % 233280) / 233280;
+      for (let i = 0; i < text.length; i++){
+        const ch = text[i], w2 = ctx.measureText(ch).width;
+        ctx.save();
+        ctx.translate(x + w2/2, cy + (rnd() - .5)*px*.24);
+        ctx.rotate((rnd() - .5)*.18);
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.globalAlpha = .92;
+        ctx.fillText(ch, -w2/2, 0);
+        ctx.globalAlpha = .4;
+        ctx.fillText(ch, -w2/2 + px*.03, px*.025);
+        ctx.restore();
+        x += w2;
+      }
+      ctx.textAlign = "center";
+    }
+    function kidLabel(ctx, text, x, y, px, color, align){
+      ctx.save();
+      ctx.font = px + 'px "Schoolbell", cursive';
+      ctx.fillStyle = color; ctx.textAlign = align || "center";
+      ctx.fillText(text, x, y);
+      ctx.restore();
+    }
+    function kidDate(ctx, x, y, rx, ry, rot, seed, mood){
+      const rc = rcOf(ctx);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0);
+      rc.ellipse(0, 0, rx*2, ry*2,
+        {fill: "#8a5a32", fillStyle: "hachure", fillWeight: rx*.22, hachureGap: rx*.26,
+         hachureAngle: 30 + (seed % 50), stroke: "#5e3a1c",
+         strokeWidth: Math.max(2.5, rx*.12), roughness: 2.6, bowing: 2.6, seed: seed});
+      for (const sx of [-1, 1]){
+        ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.ellipse(sx*rx*.38, -ry*.28, rx*.3, rx*.35, 0, 0, 7); ctx.fill();
+        ctx.strokeStyle = "#2b2b2b"; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = "#2b2b2b";
+        ctx.beginPath(); ctx.arc(sx*rx*.38 + rx*.08, -ry*.28 + rx*.1, rx*.13, 0, 7); ctx.fill();
+      }
+      ctx.strokeStyle = "#2b2b2b"; ctx.lineWidth = Math.max(2, rx*.1); ctx.lineCap = "round";
+      if (mood === "o"){
+        ctx.beginPath(); ctx.ellipse(0, ry*.32, rx*.18, rx*.25, 0, 0, 7); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(0, ry*.14, rx*.42, .15*Math.PI, .85*Math.PI); ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(230,110,100,.5)";
+      ctx.beginPath(); ctx.arc(-rx*.64, ry*.12, rx*.15, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(rx*.64, ry*.12, rx*.15, 0, 7); ctx.fill();
+      ctx.restore();
+    }
+    function kidSun(ctx, x, y, r, seed){
+      const rc = rcOf(ctx);
+      rc.circle(x, y, r*2,
+        {fill: "#e8b321", fillStyle: "zigzag", fillWeight: r*.18, hachureGap: r*.24,
+         stroke: "#d49a10", strokeWidth: 3, roughness: 2.4, seed: seed});
+      for (let i = 0; i < 9; i++){
+        const a = i/9*Math.PI*2 + .25;
+        crayonLine(ctx, [[x + Math.cos(a)*r*1.3, y + Math.sin(a)*r*1.3],
+                         [x + Math.cos(a)*r*1.95, y + Math.sin(a)*r*1.95]], "#d49a10", 4, seed + i);
+      }
+      ctx.fillStyle = "#2b2b2b";
+      ctx.beginPath(); ctx.arc(x - r*.28, y - r*.12, r*.08, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + r*.28, y - r*.12, r*.08, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#2b2b2b"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(x, y + r*.1, r*.36, .2*Math.PI, .8*Math.PI); ctx.stroke();
+    }
+    function scribbleHeart(ctx, x, y, s, color, seed){
+      const rc = rcOf(ctx);
+      ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+      rc.path("M 0 6 C -8 -6 -22 2 0 18 C 22 2 8 -6 0 6 Z",
+        {fill: color, fillStyle: "zigzag", fillWeight: 3.4, hachureGap: 4,
+         stroke: color, strokeWidth: 2.2, roughness: 2.2, seed: seed});
+      ctx.restore();
+    }
+    function kidStar(ctx, x, y, r, color, seed){
+      const pts = [];
+      for (let i = 0; i <= 10; i++){
+        const a = -Math.PI/2 + i*Math.PI/5, rr = i % 2 ? r*.45 : r;
+        pts.push([x + Math.cos(a)*rr, y + Math.sin(a)*rr]);
+      }
+      crayonLine(ctx, pts, color, 2.6, seed);
+    }
+    function kidGrass(ctx, W, y, x0, x1, color, seed){
+      for (let x = x0; x < x1; x += W*.045)
+        crayonLine(ctx, [[x, y], [x + W*.014, y - W*.05]], color, 3.4, seed + Math.round(x));
+    }
+
+    CONCEPTS[0].front = function(ctx, W, H){
+      grad(ctx, W, H, [[0, "#dcbc90"], [1, "#cfa875"]]);
+      crayonWash(ctx, W, H, "#c49a63", .22, 11);
+      crayonRect(ctx, W*.07, H*.13, W*.86, H*.82, "#8a5a32", 21);
+      kidLabel(ctx, "dattes d'Algérie · Deglet Nour", W/2, H*.175, W*.045, "#6d4a26");
+      kidLabel(ctx, "the perfect", W/2, H*.225, W*.055, "#6d4a26");
+      crayonText(ctx, "Date", W/2, H*.37, W*.28, CRAYON, 5);
+      kidSun(ctx, W*.18, H*.46, W*.082, 31);
+      crayonLine(ctx, [[W*.53, H*.88], [W*.5, H*.52]], "#8a5a32", W*.026, 41);
+      for (let i = 0; i < 5; i++){
+        const a = Math.PI*(1.04 + i*.23);
+        crayonLine(ctx, [[W*.5, H*.52], [W*.5 + Math.cos(a)*W*.24, H*.52 + Math.sin(a)*W*.15]], "#4ca14e", W*.018, 43 + i);
+      }
+      kidDate(ctx, W*.4, H*.63, W*.05, W*.068, -.1, 51);
+      kidDate(ctx, W*.57, H*.65, W*.05, W*.068, .12, 52);
+      kidDate(ctx, W*.485, H*.73, W*.05, W*.068, 0, 53, "o");
+      crayonLine(ctx, [[W*.8, H*.52], [W*.63, H*.62]], "#d63a2f", 4, 61);
+      crayonLine(ctx, [[W*.63, H*.62], [W*.675, H*.585]], "#d63a2f", 4, 62);
+      crayonLine(ctx, [[W*.63, H*.62], [W*.685, H*.64]], "#d63a2f", 4, 63);
+      kidLabel(ctx, "mr. right!", W*.8, H*.5, W*.05, "#d63a2f");
+      kidGrass(ctx, W, H*.9, W*.1, W*.9, "#4ca14e", 70);
+      kidLabel(ctx, "ingredients: dates. that's it.", W/2, H*.945, W*.046, "#6d4a26");
+      kidLabel(ctx, "- deglet, age 5", W*.9, H*.975, W*.036, "#8a5a32", "right");
+      pouchFurniture(ctx, W, H);
+      grainOv(ctx, W, H, .07);
+    };
+
+    CONCEPTS[1].base = ["#fdf8ef", "#f6ecd8"];
+    CONCEPTS[1].front = function(ctx, W, H){
+      grad(ctx, W, H, [[0, "#fdfaf1"], [1, "#f6eeda"]]);
+      crayonWash(ctx, W, H, "#f0cdbd", .15, 101);
+      crayonRect(ctx, W*.07, H*.13, W*.86, H*.82, "#d63a2f", 102);
+      kidLabel(ctx, "a six-date sampler", W/2, H*.175, W*.045, "#b3614a");
+      crayonText(ctx, "First", W*.5, H*.265, W*.19, ["#d63a2f", "#f28b1e"], 7);
+      crayonText(ctx, "Date", W*.5, H*.405, W*.19, ["#f28b1e", "#d63a2f"], 8);
+      scribbleHeart(ctx, W*.5, H*.44, W*.0075, "#d63a2f", 111);
+      const cy = H*.63;
+      kidDate(ctx, W*.37, cy, W*.082, W*.11, -.08, 121);
+      kidDate(ctx, W*.63, cy, W*.082, W*.11, .08, 122);
+      crayonLine(ctx, [[W*.45, cy + W*.05], [W*.55, cy + W*.05]], "#5e3a1c", 4.5, 123);
+      crayonLine(ctx, [[W*.345, cy + W*.105], [W*.325, cy + W*.165]], "#5e3a1c", 4, 131);
+      crayonLine(ctx, [[W*.395, cy + W*.105], [W*.415, cy + W*.165]], "#5e3a1c", 4, 132);
+      crayonLine(ctx, [[W*.605, cy + W*.105], [W*.585, cy + W*.165]], "#5e3a1c", 4, 133);
+      crayonLine(ctx, [[W*.655, cy + W*.105], [W*.675, cy + W*.165]], "#5e3a1c", 4, 134);
+      kidLabel(ctx, "hi.", W*.235, H*.54, W*.065, "#2f6fc0");
+      butterfly(ctx, W*.8, H*.5, W*.03, "#2f6fc0", 141);
+      butterfly(ctx, W*.17, H*.66, W*.024, "#7b4fa6", 144);
+      kidGrass(ctx, W, H*.88, W*.1, W*.9, "#4ca14e", 150);
+      kidLabel(ctx, "every love story starts somewhere", W/2, H*.94, W*.047, "#b3614a");
+      pouchFurniture(ctx, W, H);
+      grainOv(ctx, W, H, .06);
+    };
+
+    CONCEPTS[2].base = ["#2e4038", "#243329"];
+    CONCEPTS[2].ink = "#dfe8dc";
+    CONCEPTS[2].front = function(ctx, W, H){
+      grad(ctx, W, H, [[0, "#31463c"], [1, "#22312a"]]);
+      speckle(ctx, W, H, 260, "#e8e4d4", .05);
+      crayonRect(ctx, W*.07, H*.13, W*.86, H*.82, "#e8e4d4", 201);
+      kidLabel(ctx, "a mystery assortment", W/2, H*.175, W*.045, "#cfe3d8");
+      crayonText(ctx, "Blind Date", W/2, H*.29, W*.13, ["#f5f2e4", "#e8b321"], 9);
+      ctx.save(); ctx.lineCap = "round";
+      const qs = W*.26;
+      for (const pass of [["#e8b321", W*.045, .95], ["#fdfaf1", W*.02, .35]]){
+        ctx.strokeStyle = pass[0]; ctx.lineWidth = pass[1]; ctx.globalAlpha = pass[2];
+        ctx.beginPath();
+        ctx.moveTo(W*.5 - qs*.34, H*.5 - qs*.26);
+        ctx.bezierCurveTo(W*.5 - qs*.36, H*.5 - qs*.64, W*.5 + qs*.4, H*.5 - qs*.64, W*.5 + qs*.34, H*.5 - qs*.2);
+        ctx.bezierCurveTo(W*.5 + qs*.3, H*.5 + qs*.02, W*.5 + qs*.06, H*.5 + qs*.04, W*.5, H*.5 + qs*.26);
+        ctx.stroke();
+      }
+      ctx.restore();
+      kidDate(ctx, W*.5, H*.72, W*.072, W*.096, 0, 211, "o");
+      ctx.fillStyle = "#101713";
+      for (const sx of [-1, 1]){
+        ctx.beginPath(); ctx.arc(W*.5 + sx*W*.028, H*.72 - W*.028, W*.024, 0, 7); ctx.fill();
+        ctx.strokeStyle = "#f5f2e4"; ctx.lineWidth = 2; ctx.stroke();
+      }
+      ctx.strokeStyle = "#f5f2e4"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(W*.49, H*.72 - W*.028); ctx.lineTo(W*.51, H*.72 - W*.028); ctx.stroke();
+      kidLabel(ctx, "no peeking!!", W*.76, H*.44, W*.052, "#f5f2e4");
+      kidStar(ctx, W*.2, H*.42, W*.03, "#e8b321", 221);
+      kidStar(ctx, W*.82, H*.6, W*.024, "#f5f2e4", 224);
+      kidStar(ctx, W*.17, H*.67, W*.02, "#f5f2e4", 227);
+      kidLabel(ctx, "stuffed with... you'll see", W/2, H*.94, W*.047, "#cfe3d8");
+      pouchFurniture(ctx, W, H);
+      grainOv(ctx, W, H, .06);
+    };
+
+    CONCEPTS[3].base = ["#253262", "#141c3a"];
+    CONCEPTS[3].ink = "#dce4f5";
+    CONCEPTS[3].front = function(ctx, W, H){
+      grad(ctx, W, H, [[0, "#2b3a6e"], [1, "#16203f"]]);
+      crayonWash(ctx, W, H, "#1d2a55", .3, 301);
+      crayonRect(ctx, W*.07, H*.13, W*.86, H*.82, "#e8b321", 302);
+      crayonText(ctx, "Date Night", W/2, H*.28, W*.125, ["#e8b321", "#fdfaf1"], 10);
+      kidLabel(ctx, "for two · no reservation needed", W/2, H*.34, W*.042, "#c9d2f0");
+      const rc = rcOf(ctx);
+      rc.circle(W*.81, H*.185, W*.13,
+        {fill: "#e8b321", fillStyle: "zigzag", fillWeight: W*.012, hachureGap: W*.015,
+         stroke: "#d49a10", strokeWidth: 2.5, roughness: 2.2, seed: 311});
+      ctx.fillStyle = "#222f5c";
+      ctx.beginPath(); ctx.arc(W*.835, H*.175, W*.052, 0, 7); ctx.fill();
+      kidStar(ctx, W*.17, H*.2, W*.026, "#e8b321", 321);
+      kidStar(ctx, W*.3, H*.42, W*.02, "#fdfaf1", 324);
+      kidStar(ctx, W*.72, H*.46, W*.023, "#e8b321", 327);
+      crayonLine(ctx, [[W*.28, H*.82], [W*.72, H*.82]], "#b3824a", W*.014, 331);
+      crayonLine(ctx, [[W*.33, H*.82], [W*.31, H*.9]], "#b3824a", 5, 332);
+      crayonLine(ctx, [[W*.67, H*.82], [W*.69, H*.9]], "#b3824a", 5, 333);
+      crayonLine(ctx, [[W*.5, H*.81], [W*.5, H*.72]], "#fdfaf1", W*.016, 334);
+      ctx.fillStyle = "#f28b1e";
+      ctx.beginPath(); ctx.ellipse(W*.5, H*.69, W*.018, W*.032, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = "#e8b321";
+      ctx.beginPath(); ctx.ellipse(W*.5, H*.695, W*.009, W*.018, 0, 0, 7); ctx.fill();
+      kidDate(ctx, W*.37, H*.75, W*.058, W*.078, -.06, 341);
+      kidDate(ctx, W*.63, H*.75, W*.058, W*.078, .06, 342);
+      scribbleHeart(ctx, W*.5, H*.55, W*.005, "#d63a2f", 351);
+      kidLabel(ctx, "you look sweet tonight", W*.26, H*.62, W*.042, "#f5f2e4");
+      kidLabel(ctx, "dates + chocolate dip · serves two", W/2, H*.94, W*.042, "#c9d2f0");
+      pouchFurniture(ctx, W, H);
+      grainOv(ctx, W, H, .06);
     };
   }
 
