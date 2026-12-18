@@ -572,6 +572,11 @@
     fieldset.groups input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
     fieldset.groups input:focus-visible + span { box-shadow: 0 0 0 3px rgba(160,120,72,0.25); }
     @media (max-width: 860px) { fieldset.groups legend { float: none; width: 100%; margin-bottom: 4px; } }
+    .stay-bar {
+      margin: -4px 0 16px; padding: 10px 0; border-top: 1px solid var(--stone); border-bottom: 1px solid var(--stone);
+      font-size: 14px; color: var(--ink); letter-spacing: 0.01em;
+    }
+    .stay-bar:empty { display: none; }
   </style>
 </head>
 <body>
@@ -750,6 +755,7 @@
   <div class="modal" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
     <button class="close" onclick="closeBook()">×</button>
     <h3 id="bookTitle">Reserve</h3>
+    <div id="bkStay" class="stay-bar"></div>
 
     <div id="bkDealNote" style="display:none; margin: -6px 0 14px; padding: 10px 14px; border-radius: 10px;
          border: 1px solid var(--gold); background: #f7f1e8; color: var(--gold-dark); font-size: 13px;"></div>
@@ -830,12 +836,12 @@
               <div id="ccHint" class="cc-hint"></div>
             </div>
             <div>
-              <label for="bkExpM">Exp month</label>
-              <input id="bkExpM" type="number" min="1" max="12" placeholder="06" />
+              <label for="bkExpM">Expiry month</label>
+              <select id="bkExpM" autocomplete="cc-exp-month"><option value="">Month</option></select>
             </div>
             <div>
-              <label for="bkExpY">Exp year (YY)</label>
-              <input id="bkExpY" type="number" min="26" max="40" placeholder="27" />
+              <label for="bkExpY">Expiry year</label>
+              <select id="bkExpY" autocomplete="cc-exp-year"><option value="">Year</option></select>
             </div>
           </div>
         </div>
@@ -1268,7 +1274,7 @@
   // Fix Sabre text artifacts ("EQUIPPED W ITH") and shout-case, then title-case.
   function prettify(text) {
     if (!text) return "";
-    let t = String(text).replace(/\s+/g, " ").trim();
+    let t = String(text).replace(/\s*\*+\s*/g, " · ").replace(/^ · | · $/g, "").replace(/\s+/g, " ").trim();
     t = t.replace(/\b([A-Z]) ([A-Z]{2,})\b/g, (m, a, b) => {
       const joined = a + b;
       return /^(WITH|WHERE|WHICH|WHILE|ITH)$/.test(joined) || b === "ITH" ? a + b : m;
@@ -1342,6 +1348,26 @@
     return n > 0 ? n : 1;
   }
 
+  function stayDay(iso) {
+    return new Date(iso + "T12:00:00").toLocaleDateString("en-GB",
+      { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  }
+  function stayLine() {
+    const ci = document.getElementById("checkin").value, co = document.getElementById("checkout").value;
+    if (!ci || !co) return "";
+    const n = stayNights();
+    return `${stayDay(ci)} → ${stayDay(co)} · ${n} night${n > 1 ? "s" : ""} · `
+         + `${guestCount()} guest${guestCount() > 1 ? "s" : ""}`;
+  }
+  (() => {
+    const mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const m = document.getElementById("bkExpM"), y = document.getElementById("bkExpY");
+    mons.forEach((n, i) => m.appendChild(el("option", { value: String(i + 1) },
+      `${String(i + 1).padStart(2, "0")} · ${n}`)));
+    const now = new Date().getFullYear();
+    for (let yr = now; yr <= Math.min(now + 14, 2040); yr++)
+      y.appendChild(el("option", { value: String(yr % 100) }, String(yr)));
+  })();
   function openBook(h) {
     bookLine = h.line;
     bookHotelName = h.name || "";
@@ -1352,6 +1378,7 @@
     dealNote.style.display = h.deal ? "block" : "none";
     if (h.deal) dealNote.textContent =
       "A Studio217 negotiated rate applies to this hotel and is added to your reservation automatically.";
+    document.getElementById("bkStay").textContent = stayLine();
     document.getElementById("bookTitle").textContent = `Reserve — ${prettify(h.name)}`;
     document.getElementById("bookSteps").textContent = "";
     document.getElementById("stepsWrap").style.display = "none";
@@ -1431,6 +1458,7 @@
     terms.textContent = "";
     terms.appendChild(el("div", { class: "rt-title" }, "Your selection"));
     terms.appendChild(el("div", { style: { fontWeight: "400" } }, prettify(rt.room || rt.plan || "")));
+    terms.appendChild(el("div", { style: { marginTop: "2px" } }, stayLine()));
     terms.appendChild(el("div", { style: { color: "var(--ash)", marginTop: "2px" } },
       `${rt.currency} ${rt.nightly.toFixed(2)} per night × ${stayNights()} night${stayNights() > 1 ? "s" : ""}`));
     if (rt.total != null) {
@@ -1552,6 +1580,8 @@
       dry_run: dryRun,
     };
     if (gtype === "CC") {
+      if (!document.getElementById("bkExpM").value || !document.getElementById("bkExpY").value)
+        throw new Error("please choose the card's expiry month and year");
       p.cc_vendor = document.getElementById("bkVendor").value;
       p.cc_number = ccDigits();
       p.cc_exp_month = parseInt(document.getElementById("bkExpM").value, 10);
