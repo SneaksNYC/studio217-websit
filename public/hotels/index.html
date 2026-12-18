@@ -375,6 +375,185 @@
       .modal .btn-row button { flex: 1 1 auto; }
       footer { padding: 0 16px 36px; }
     }
+
+    /* rate list collapses to the chosen rate */
+    .rate-list.collapsed { display: none; }
+    #ratePicker:has(.rate-list.collapsed) .review-title { display: none; }
+    .rate-change {
+      display: none; background: transparent; border: 1px solid var(--gold); border-radius: 100px;
+      padding: 6px 16px; width: auto; margin: 0 0 12px; color: var(--gold-dark); font-size: 11.5px;
+      letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, color 0.2s;
+    }
+    .rate-change:hover { background: var(--gold); color: #fff; }
+    .rate-list.collapsed + .rate-change { display: inline-block; }
+
+    /* ═══ Public skin (/hotels) ═══ */
+    :root { --measure: 1180px; }
+    header {
+      padding: 26px clamp(20px, 5vw, 64px); border-bottom: 0; background: transparent;
+    }
+    header .brand { font-size: 24px; letter-spacing: 0.01em; }
+    main { max-width: var(--measure); padding: 0 clamp(20px, 5vw, 64px) 120px; }
+
+    .lede {
+      display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: clamp(24px, 5vw, 72px); align-items: end;
+      padding: clamp(40px, 8vw, 104px) 0 clamp(36px, 5vw, 56px);
+      border-bottom: 1px solid var(--stone);
+    }
+    .eyebrow {
+      font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-dark);
+      display: flex; align-items: center; gap: 14px; margin: 0 0 28px;
+    }
+    .eyebrow::before { content: ""; width: 40px; height: 1px; background: var(--gold); }
+    .lede h1 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(3rem, 7.2vw, 6.4rem); line-height: 0.94; letter-spacing: -0.03em;
+      margin: 0; text-wrap: balance;
+    }
+    .lede h1 em { font-style: italic; color: var(--gold-dark); font-weight: 300; }
+    .lede .aside { color: var(--earth); font-size: 15.5px; line-height: 1.7; margin: 0 0 8px; max-width: 34ch; }
+    .lede .aside strong { font-weight: 400; color: var(--ink); }
+
+    .finder {
+      position: relative; margin-top: -1px;
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr 0.8fr auto;
+      background: var(--paper); border: 1px solid var(--stone); border-top: 0;
+      box-shadow: 0 30px 60px -40px rgba(33,28,22,0.35);
+    }
+    .finder .cell { padding: 20px 22px 18px; border-right: 1px solid var(--stone); min-width: 0; }
+    .finder .cell:nth-last-child(2) { border-right: 0; }
+    .finder label { display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
+    .finder label .n { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold); font-size: 14px; letter-spacing: 0; text-transform: none; }
+    .finder input, .finder select {
+      border: 0; padding: 4px 0 0; height: 38px; font-size: 18px; border-radius: 0; background-color: transparent;
+      font-family: 'Cormorant Garamond', serif; font-weight: 500; color: var(--ink);
+    }
+    .finder select { background-position: right 2px center; padding-right: 22px; }
+    .finder input:focus, .finder select:focus { box-shadow: none; }
+    .finder .cell:focus-within { background: #fcfaf6; box-shadow: inset 0 -2px 0 var(--gold); }
+    .finder .go {
+      border: 0; border-radius: 0; width: auto; min-width: 176px; padding: 0 30px;
+      background: var(--ink); color: var(--bg); font-size: 12px; letter-spacing: 0.22em;
+      text-transform: uppercase; cursor: pointer; transition: background 0.3s;
+    }
+    .finder .go:hover { background: var(--gold-dark); }
+    .finder .go:disabled { opacity: 0.6; cursor: wait; }
+
+    .finder-foot {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+      padding: 16px 2px 0; font-size: 12.5px; color: var(--ash);
+    }
+    .linkish {
+      background: none; border: 0; padding: 0; width: auto; color: var(--earth); cursor: pointer;
+      font-size: 12.5px; text-decoration: underline; text-decoration-color: var(--stone); text-underline-offset: 4px;
+    }
+    .linkish:hover { text-decoration-color: var(--gold); }
+    #hotelNameWrap { display: none; margin-top: 10px; max-width: 360px; }
+    #hotelNameWrap.open { display: block; }
+
+    .index { margin: clamp(56px, 8vw, 96px) 0 0; display: grid; grid-template-columns: 180px 1fr; gap: 24px; }
+    .index h3 { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ash); margin: 10px 0 0; font-weight: 400; }
+    .index ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 34px; row-gap: 6px; }
+    .index button {
+      background: none; border: 0; padding: 2px 0; width: auto; cursor: pointer; color: var(--ink);
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3.2vw, 40px); font-weight: 300;
+      letter-spacing: -0.01em; transition: color 0.25s;
+    }
+    .index button sup { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 0.15em; color: var(--ash); margin-left: 6px; vertical-align: 1.4em; }
+    .index button:hover { color: var(--gold-dark); }
+
+    .promise {
+      margin: clamp(56px, 8vw, 96px) 0 0; padding: 22px 0; border-top: 1px solid var(--stone); border-bottom: 1px solid var(--stone);
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; font-size: 13.5px; color: var(--earth);
+    }
+    .promise b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+
+    .results { margin-top: 64px; scroll-margin-top: 24px; }
+    .results h2 { font-size: clamp(30px, 3.4vw, 42px); font-weight: 300; letter-spacing: -0.02em; }
+    table { border-radius: 0; box-shadow: none; }
+    th:first-child, td:first-child { display: none; }
+    footer { text-align: left; padding: 28px clamp(20px, 5vw, 64px); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lede > *, .finder, .index { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
+      .lede .aside { animation-delay: 0.08s; }
+      .finder { animation-delay: 0.14s; }
+      .index { animation-delay: 0.22s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    }
+    @media (max-width: 860px) {
+      .lede { grid-template-columns: 1fr; align-items: start; }
+      .finder { grid-template-columns: 1fr 1fr; border-top: 1px solid var(--stone); margin-top: 24px; }
+      .finder .cell { border-bottom: 1px solid var(--stone); }
+      .finder .cell:nth-child(1) { grid-column: 1 / -1; border-right: 0; }
+      .finder .cell:nth-child(3) { border-right: 0; }
+      .finder .cell:nth-last-child(2) { grid-column: 1 / -1; }
+      .finder .go { grid-column: 1 / -1; min-height: 56px; }
+      .finder-foot { flex-direction: column; gap: 8px; }
+      .index { grid-template-columns: 1fr; gap: 8px; }
+      .promise { grid-template-columns: 1fr; gap: 16px; }
+      td:nth-child(4), th:nth-child(4) { display: none; }
+    }
+
+    /* ═══ Review round 1 ═══ */
+    .lede { padding: clamp(28px, 5vw, 64px) 0 clamp(32px, 4vw, 48px); }
+    .lede h1 { font-size: clamp(3rem, 6.6vw, 5.6rem); }
+    .lede .aside { font-size: 17px; color: var(--ink); opacity: 0.82; max-width: 38ch; }
+    .finder label { font-size: 11px; color: var(--earth); }
+    .finder input::placeholder { color: var(--earth); opacity: 0.6; font-style: italic; }
+    .finder input[type="date"] { font-family: 'Cormorant Garamond', serif; }
+    input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.45; cursor: pointer; }
+    .finder-foot, .finder-foot span { color: var(--earth); font-size: 13px; }
+    .index h3 { color: var(--earth); }
+    .index ul { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 44px; }
+    .index button { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 8px; text-decoration-thickness: 1px; transition: color 0.25s, text-decoration-color 0.25s; }
+    .index button:hover { text-decoration-color: var(--gold); }
+    .promise { font-size: 15px; line-height: 1.65; }
+    .promise b { font-size: 24px; }
+    .promise b::before { content: attr(data-n); display: block; font-style: italic; color: var(--gold); font-size: 15px; margin-bottom: 4px; }
+    main { padding-bottom: 72px; }
+    footer.site {
+      border-top: 1px solid var(--stone); margin: 0 clamp(20px, 5vw, 64px); padding: 28px 0 44px;
+      display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      color: var(--earth); font-size: 13px; letter-spacing: 0; text-align: left;
+    }
+    footer.site .mark { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--ink); display: block; }
+    header .brand .amp + span, header .brand em { font-style: italic; color: var(--gold-dark); }
+    header .sub { color: var(--earth); font-size: 11px; letter-spacing: 0.24em; }
+    .status { font-size: 11px; letter-spacing: 0.2em; color: var(--gold-dark); border-color: var(--gold); background: transparent; padding: 6px 14px; }
+    .status.ok { color: var(--gold-dark); border-color: var(--gold); background: transparent; }
+    .status.ok::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: 8px; vertical-align: 1px; }
+    .status:empty { visibility: hidden; }
+    @media (prefers-reduced-motion: no-preference) {
+      .status.ok::before { animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes pulse { 50% { opacity: 0.35; } }
+    }
+    th { background: transparent; border-bottom: 1px solid var(--ink); color: var(--earth); }
+    td:nth-child(2) > div:first-child { font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.25; }
+    td { color: var(--earth); }
+
+    /* booking window in the page's own language */
+    .modal { border-radius: 2px; }
+    .modal h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 28px; text-transform: none; letter-spacing: -0.01em; }
+    .modal input, .modal select {
+      border: 0; border-bottom: 1px solid var(--stone); border-radius: 0; padding-left: 0; background-color: transparent;
+      font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500;
+    }
+    .modal input:focus, .modal select:focus { box-shadow: inset 0 -2px 0 var(--gold); border-color: var(--gold); }
+    .modal input::placeholder { text-transform: none; color: var(--ash); font-style: italic; }
+    .modal label { color: var(--earth); font-size: 10.5px; }
+    .rate-terms { background: transparent; border: 0; border-left: 2px solid var(--gold); border-radius: 0; padding: 4px 0 4px 18px; }
+    .rate-terms .rt-title { color: var(--gold-dark); }
+    .rate-card .rc-nightly { font-variant-numeric: tabular-nums; }
+    .rate-card { border-radius: 2px; }
+    @media (max-width: 860px) {
+      .lede { padding-top: 20px; }
+      .lede .aside { font-size: 16px; }
+      .eyebrow::before { display: none; }
+      .index ul { grid-template-columns: repeat(2, max-content); column-gap: 28px; }
+      footer.site { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
@@ -394,47 +573,69 @@
 <div id="console">
 <header>
   <div>
-    <div class="brand">STUDIO217 <span class="amp">&amp;</span> Travel</div>
-    <span class="sub">Hotel Reservations</span>
+    <div class="brand">Studio217 <em>Travel</em></div>
+    <span class="sub">Brooklyn · New York</span>
   </div>
   <div>
-    <span id="status" class="status">checking…</span>
+    <span id="status" class="status"></span>
   </div>
 </header>
 
 <main>
-  <div class="hero">
-    <h2>Find your stay</h2>
-    <p>Live availability and instant confirmation, worldwide.</p>
-    <div class="rule"></div>
-  </div>
+  <section class="lede">
+    <div>
+      <p class="eyebrow">Hotel reservations · Live rates</p>
+      <h1>A room in any city, <em>held while you wait.</em></h1>
+    </div>
+    <p class="aside">The same live inventory our travel desk books for its clients, open to you.
+      <strong>We never charge your card</strong> — it goes once to the hotel to guarantee the room.</p>
+  </section>
 
-  <form class="search" onsubmit="event.preventDefault(); doSearch();">
-    <div style="grid-column: span 2;">
-      <label for="city">Destination <span id="cityHint" style="text-transform: none; letter-spacing: 0; color: var(--gold-dark);"></span></label>
+  <form class="finder" onsubmit="event.preventDefault(); doSearch();">
+    <div class="cell">
+      <label for="city"><span class="n">01</span>Destination <span id="cityHint" style="text-transform: none; letter-spacing: 0; color: var(--gold-dark);"></span></label>
       <input id="city" list="cityList" placeholder="Paris, New York, Dubai…" required autocomplete="off" />
       <datalist id="cityList"></datalist>
     </div>
-    <div style="grid-column: span 2;">
-      <label for="checkin">Check-in</label>
+    <div class="cell">
+      <label for="checkin"><span class="n">02</span>Check-in</label>
       <input id="checkin" type="date" required />
     </div>
-    <div style="grid-column: span 2;">
-      <label for="checkout">Check-out</label>
+    <div class="cell">
+      <label for="checkout"><span class="n">03</span>Check-out</label>
       <input id="checkout" type="date" required />
     </div>
-    <div style="grid-column: span 1;">
-      <label for="rooms">Rooms</label>
-      <input id="rooms" type="number" min="1" max="9" value="1" required />
+    <div class="cell">
+      <label for="guests"><span class="n">04</span>Guests</label>
+      <select id="guests">
+        <option value="1">1 guest</option>
+        <option value="2" selected>2 guests</option>
+        <option value="3">3 guests</option>
+        <option value="4">4 guests</option>
+      </select>
     </div>
-    <div class="wide" style="grid-column: span 4;">
-      <label for="hotelName">Hotel name (optional)</label>
-      <input id="hotelName" placeholder="MARRIOTT" style="text-transform: uppercase;" />
-    </div>
-    <div class="btncell" style="grid-column: span 1;">
-      <button class="primary" id="searchBtn" type="submit">Search</button>
-    </div>
+    <button class="go" id="searchBtn" type="submit">Search stays</button>
   </form>
+  <div class="finder-foot">
+    <div>
+      <button type="button" class="linkish" onclick="document.getElementById('hotelNameWrap').classList.toggle('open'); document.getElementById('hotelName').focus();">Looking for a specific hotel?</button>
+      <div id="hotelNameWrap">
+        <input id="hotelName" placeholder="Hotel or brand, e.g. Marriott" style="text-transform: uppercase;" />
+      </div>
+    </div>
+    <span>One room per reservation · prices per night before taxes</span>
+  </div>
+
+  <section class="index" aria-label="Popular destinations">
+    <h3>Where to next</h3>
+    <ul id="quickCities"></ul>
+  </section>
+
+  <section class="promise">
+    <div><b data-n="i.">Live, not cached</b>Rates and rooms come straight from the hotels' reservation systems.</div>
+    <div><b data-n="ii.">Pay at the hotel</b>Your card guarantees the room. The hotel charges it under the rate's conditions.</div>
+    <div><b data-n="iii.">A desk in Brooklyn</b>Every confirmation is copied to our travel desk in Brooklyn, and a reply reaches a person.</div>
+  </section>
 
   <!-- Manage an existing reservation -->
   <div style="text-align: center; margin-top: 26px;">
@@ -502,9 +703,9 @@
   </div>
 </main>
 
-<footer>
-  <span class="mark">STUDIO217</span> · Brooklyn, New York · Reservations processed on our live booking system
-  <span style="opacity: 0.45;">· v2.7</span>
+<footer class="site">
+  <div><span class="mark">Studio217 Travel</span>38 6th Avenue, Suite 2211 · Brooklyn, NY 11217</div>
+  <div>Reservations handled by Studio217 Travel.<br />Questions about a stay? Reply to your confirmation email.</div>
 </footer>
 </div>
 
@@ -529,6 +730,7 @@
     <div id="ratePicker">
       <div class="review-title">Choose your room &amp; rate</div>
       <div id="rateList" class="rate-list"><div class="muted-note">Loading room options…</div></div>
+      <button type="button" class="rate-change" onclick="changeRoom()">Change room</button>
     </div>
 
     <form id="bookForm" onsubmit="event.preventDefault(); previewBooking();" style="display:none;">
@@ -536,19 +738,19 @@
       <div class="book-grid">
         <div>
           <label for="bkLast">Guest last name</label>
-          <input id="bkLast" required pattern="[A-Za-z][A-Za-z \-']{0,24}" placeholder="SMITH" style="text-transform: uppercase;" />
+          <input id="bkLast" required pattern="[A-Za-z][A-Za-z \-']{0,24}" placeholder="Smith" />
         </div>
         <div>
           <label for="bkFirst">Guest first name</label>
-          <input id="bkFirst" required pattern="[A-Za-z][A-Za-z \-']{0,24}" placeholder="JOHN" style="text-transform: uppercase;" />
+          <input id="bkFirst" required pattern="[A-Za-z][A-Za-z \-']{0,24}" placeholder="John" />
         </div>
         <div>
           <label for="bkTitle">Title</label>
-          <select id="bkTitle"><option>MR</option><option>MS</option><option>MRS</option></select>
+          <select id="bkTitle"><option value="MR">Mr</option><option value="MS">Ms</option><option value="MRS">Mrs</option></select>
         </div>
         <div>
-          <label>Rooms</label>
-          <input value="1 room" disabled style="color: var(--ash);" />
+          <label>Guests</label>
+          <input id="bkGuests" value="" disabled style="color: var(--ash);" />
         </div>
         <div class="full">
           <label for="bkEmail">Email — your confirmation is sent here</label>
@@ -847,21 +1049,21 @@
     try {
       const r = await apiFetch(`/api/status`).then(r => r.json());
       if (r.connected) {
-        pill.textContent = "● live";
+        pill.textContent = "Live rates";
         pill.className = "status ok";
       } else if (r.sabre_tab) {
-        pill.textContent = "● reconnecting…";
+        pill.textContent = "";
         pill.className = "status";
       } else if (r.login_page) {
-        pill.textContent = "● temporarily unavailable";
+        pill.textContent = "Temporarily unavailable";
         pill.className = "status bad";
       } else {
-        pill.textContent = "● offline";
+        pill.textContent = "Temporarily unavailable";
         pill.className = "status bad";
       }
       pill.title = r.detail || "";
     } catch (_e) {
-      pill.textContent = "● temporarily unavailable";
+      pill.textContent = "Temporarily unavailable";
       pill.className = "status bad";
       pill.title = "The booking engine is temporarily unavailable - please try again in a few minutes.";
     }
@@ -892,6 +1094,27 @@
     checkStatus();
   }
 
+  // ── Destination index: one click fills the search ──
+  (() => {
+    const picks = [["PAR", "Paris, France", "Fr"], ["NYC", "New York, USA", "US"], ["LON", "London, UK", "UK"],
+                   ["DXB", "Dubai, UAE", "AE"], ["ROM", "Rome, Italy", "It"], ["TYO", "Tokyo, Japan", "Jp"],
+                   ["MIA", "Miami, USA", "US"], ["BCN", "Barcelona, Spain", "Es"]];
+    const ul = document.getElementById("quickCities");
+    for (const [code, label, cc] of picks) {
+      if (!resolveCity(label)) continue;
+      const li = document.createElement("li");
+      const b = el("button", { type: "button", onClick: () => {
+        const input = document.getElementById("city");
+        input.value = label;
+        input.dispatchEvent(new Event("input"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.getElementById("checkin").focus();
+      } }, label.split(",")[0]);
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  })();
+
   async function doSearch() {
     const resolved = resolveCity(document.getElementById("city").value);
     if (!resolved) {
@@ -914,7 +1137,7 @@
       city: resolved.code,
       checkin: document.getElementById("checkin").value,
       checkout: document.getElementById("checkout").value,
-      rooms: parseInt(document.getElementById("rooms").value, 10),
+      guests: guestCount(),
       hotel_name: document.getElementById("hotelName").value.trim() || null,
     };
 
@@ -930,7 +1153,8 @@
       setError("The booking engine is temporarily unavailable — please try again in a few minutes.");
     } finally {
       btn.disabled = false;
-      btn.textContent = "Search";
+      btn.textContent = "Search stays";
+      document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
@@ -1085,7 +1309,7 @@
     dealNote.style.display = h.deal ? "block" : "none";
     if (h.deal) dealNote.textContent =
       "A Studio217 negotiated rate applies to this hotel and is added to your reservation automatically.";
-    document.getElementById("bookTitle").textContent = `Reserve — ${h.name}`;
+    document.getElementById("bookTitle").textContent = `Reserve — ${prettify(h.name)}`;
     document.getElementById("bookSteps").textContent = "";
     document.getElementById("stepsWrap").style.display = "none";
     document.getElementById("bookResult").textContent = "";
@@ -1099,6 +1323,7 @@
 
   async function loadRates() {
     const list = document.getElementById("rateList");
+    list.classList.remove("collapsed");
     list.textContent = "";
     list.appendChild(el("div", { class: "muted-note" }, "Loading room options — this can take up to half a minute…"));
     try {
@@ -1111,6 +1336,8 @@
           checkout: document.getElementById("checkout").value || null,
           city: (resolveCity(document.getElementById("city").value) || {}).code || null,
           hotel_display_name: bookHotelName.replace(/[^A-Za-z0-9 &'\-./]/g, "").slice(0, 60) || null,
+          chain: bookChain || null,
+          guests: guestCount(),
         }),
       });
       const data = await r.json();
@@ -1156,6 +1383,7 @@
     nonrefAck = false;
     [...document.querySelectorAll(".rate-card")].forEach(c => c.classList.remove("selected"));
     card.classList.add("selected");
+    document.getElementById("rateList").classList.add("collapsed");
     const terms = document.getElementById("rateTerms");
     terms.textContent = "";
     terms.appendChild(el("div", { class: "rt-title" }, "Your selection"));
@@ -1171,9 +1399,20 @@
         ? "Refundable — free cancellation " + (rt.cancel_policy ? rt.cancel_policy.toLowerCase() : "per rate rules")
         : "Non-refundable — cannot be refunded after confirmation"));
     document.getElementById("nrInline").style.display = rt.refundable ? "none" : "block";
+    document.getElementById("bkGuests").value = guestCount() + (guestCount() > 1 ? " guests" : " guest") + " · 1 room";
     document.getElementById("bookForm").style.display = "block";
     document.getElementById("bkConfirmBtn").style.display = "none";
     document.getElementById("bkLast").focus();
+  }
+  function changeRoom() {
+    chosenRate = null;
+    document.getElementById("rateList").classList.remove("collapsed");
+    [...document.querySelectorAll(".rate-card")].forEach(c => c.classList.remove("selected"));
+    document.getElementById("bookForm").style.display = "none";
+    document.getElementById("rateTerms").textContent = "";
+  }
+  function guestCount() {
+    return parseInt(document.getElementById("guests").value, 10) || 1;
   }
   function closeBook(e) {
     if (e && e.target.closest(".modal") && !e.target.classList.contains("close")) return;
@@ -1264,6 +1503,7 @@
       loyalty_number: document.getElementById("bkLoyalty").value.trim().toUpperCase() || null,
       corp_code: document.getElementById("bkCorp").value.trim().toUpperCase() || null,
       chain: bookChain || null,
+      guests: guestCount(),
       expected_nightly: chosenRate.nightly,
       expected_currency: chosenRate.currency,
       dry_run: dryRun,

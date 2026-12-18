@@ -374,6 +374,17 @@
       .modal .btn-row button { flex: 1 1 auto; }
       footer { padding: 0 16px 36px; }
     }
+
+    /* rate list collapses to the chosen rate */
+    .rate-list.collapsed { display: none; }
+    #ratePicker:has(.rate-list.collapsed) .review-title { display: none; }
+    .rate-change {
+      display: none; background: transparent; border: 1px solid var(--gold); border-radius: 100px;
+      padding: 6px 16px; width: auto; margin: 0 0 12px; color: var(--gold-dark); font-size: 11.5px;
+      letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, color 0.2s;
+    }
+    .rate-change:hover { background: var(--gold); color: #fff; }
+    .rate-list.collapsed + .rate-change { display: inline-block; }
   </style>
 </head>
 <body>
@@ -424,8 +435,8 @@
       <input id="checkout" type="date" required />
     </div>
     <div style="grid-column: span 1;">
-      <label for="rooms">Rooms</label>
-      <input id="rooms" type="number" min="1" max="9" value="1" required />
+      <label for="rooms">Guests</label>
+      <input id="rooms" type="number" min="1" max="4" value="1" required />
     </div>
     <div class="wide" style="grid-column: span 4;">
       <label for="hotelName">Hotel name (optional)</label>
@@ -529,6 +540,7 @@
     <div id="ratePicker">
       <div class="review-title">Choose your room &amp; rate</div>
       <div id="rateList" class="rate-list"><div class="muted-note">Loading room options…</div></div>
+      <button type="button" class="rate-change" onclick="changeRoom()">Change room</button>
     </div>
 
     <form id="bookForm" onsubmit="event.preventDefault(); previewBooking();" style="display:none;">
@@ -547,8 +559,8 @@
           <select id="bkTitle"><option>MR</option><option>MS</option><option>MRS</option></select>
         </div>
         <div>
-          <label>Rooms</label>
-          <input value="1 room" disabled style="color: var(--ash);" />
+          <label>Guests</label>
+          <input id="bkGuests" value="" disabled style="color: var(--ash);" />
         </div>
         <div class="full">
           <label for="bkEmail">Email — your confirmation is sent here</label>
@@ -918,7 +930,7 @@
       city: resolved.code,
       checkin: document.getElementById("checkin").value,
       checkout: document.getElementById("checkout").value,
-      rooms: parseInt(document.getElementById("rooms").value, 10),
+      guests: guestCount(),
       hotel_name: document.getElementById("hotelName").value.trim() || null,
     };
 
@@ -1104,6 +1116,7 @@
 
   async function loadRates() {
     const list = document.getElementById("rateList");
+    list.classList.remove("collapsed");
     list.textContent = "";
     list.appendChild(el("div", { class: "muted-note" }, "Loading room options — this can take up to half a minute…"));
     try {
@@ -1116,6 +1129,8 @@
           checkout: document.getElementById("checkout").value || null,
           city: (resolveCity(document.getElementById("city").value) || {}).code || null,
           hotel_display_name: bookHotelName.replace(/[^A-Za-z0-9 &'\-./]/g, "").slice(0, 60) || null,
+          chain: bookChain || null,
+          guests: guestCount(),
         }),
       });
       const data = await r.json();
@@ -1161,6 +1176,7 @@
     nonrefAck = false;
     [...document.querySelectorAll(".rate-card")].forEach(c => c.classList.remove("selected"));
     card.classList.add("selected");
+    document.getElementById("rateList").classList.add("collapsed");
     const terms = document.getElementById("rateTerms");
     terms.textContent = "";
     terms.appendChild(el("div", { class: "rt-title" }, "Your selection"));
@@ -1176,9 +1192,20 @@
         ? "Refundable — free cancellation " + (rt.cancel_policy ? rt.cancel_policy.toLowerCase() : "per rate rules")
         : "Non-refundable — cannot be refunded after confirmation"));
     document.getElementById("nrInline").style.display = rt.refundable ? "none" : "block";
+    document.getElementById("bkGuests").value = guestCount() + (guestCount() > 1 ? " guests" : " guest") + " · 1 room";
     document.getElementById("bookForm").style.display = "block";
     document.getElementById("bkConfirmBtn").style.display = "none";
     document.getElementById("bkLast").focus();
+  }
+  function changeRoom() {
+    chosenRate = null;
+    document.getElementById("rateList").classList.remove("collapsed");
+    [...document.querySelectorAll(".rate-card")].forEach(c => c.classList.remove("selected"));
+    document.getElementById("bookForm").style.display = "none";
+    document.getElementById("rateTerms").textContent = "";
+  }
+  function guestCount() {
+    return parseInt(document.getElementById("rooms").value, 10) || 1;
   }
   function closeBook(e) {
     if (e && e.target.closest(".modal") && !e.target.classList.contains("close")) return;
@@ -1269,6 +1296,7 @@
       loyalty_number: document.getElementById("bkLoyalty").value.trim().toUpperCase() || null,
       corp_code: document.getElementById("bkCorp").value.trim().toUpperCase() || null,
       chain: bookChain || null,
+      guests: guestCount(),
       expected_nightly: chosenRate.nightly,
       expected_currency: chosenRate.currency,
       dry_run: dryRun,
