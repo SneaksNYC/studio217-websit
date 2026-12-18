@@ -213,7 +213,7 @@
   }
   async function tryUnlock(){
     const input = document.getElementById("gateInput");
-    const hash = await sha256Hex(input.value.trim());
+    const hash = await sha256Hex(input.value.replace(/[\s-]/g, "").toUpperCase());
     document.getElementById("gateErr").textContent = "Checking…";
     await engineDiscovered;
     let ok = false;

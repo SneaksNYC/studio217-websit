@@ -383,7 +383,7 @@
   <div class="logo">STUDIO217</div>
   <div class="sub">Private Reservations</div>
   <form onsubmit="event.preventDefault(); tryUnlock();">
-    <input id="gateInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••" autofocus />
+    <input id="gateInput" type="password" autocapitalize="characters" autocomplete="off" placeholder="••••••" autofocus />
     <button type="submit">Enter</button>
     <div id="gateErr"></div>
   </form>
@@ -592,7 +592,7 @@
             </div>
             <div>
               <label for="bkCcNum">Card number</label>
-              <input id="bkCcNum" inputmode="numeric" placeholder="4111 1111 1111 1111" autocomplete="off" maxlength="23" />
+              <input id="bkCcNum" autocapitalize="characters" placeholder="4111 1111 1111 1111" autocomplete="off" maxlength="23" />
               <div id="ccHint" class="cc-hint"></div>
             </div>
             <div>
@@ -641,15 +641,7 @@
 </div>
 
 <script>
-  // ── Access gate — per-person codes (hashes only; labels feed the ledger) ──
-  const GATE_USERS = {
-    "533d88472ebe1a248ac7ce5cce1ffbe7010ddeb1198dae75dd8afb1e571f8688": "HABIB",
-    "b0ce273273c1814178d983e362b80ba362ca0655e803578f7ad3aa84b6e3d610": "AZIZ",
-    "4b9027b83007f69d0d2dcace5d827ca7f57d9f05dfc5b8efda94acbd81d2225c": "CAMIL",
-    "44600f2341ae6ded9740bc4690ead9e72e46d1c032cd3202395227b75d2954ba": "M",
-    "29db17d53e4b1f1c5c39dbebfa161931c67e61607387f8195529ab60ac899e0d": "RUBA",
-    "1a0730950c6b3d8b6490dacd5008babba737379bd4b0fc338eefd4a92124f86d": "LYNDSI",
-  };
+  // ── Access gate — the engine checks the code; no code or hash ships in this page ──
   const GATE_KEY = "s217_reservations_user";
   let accessUser = null;
 
@@ -657,16 +649,31 @@
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
   }
+  function normalizeCode(v) { return v.replace(/[\s-]/g, "").toUpperCase(); }
+  async function verifyKey(hash) {
+    for (let i = 0; i < 40 && !engineReady; i++) await new Promise(r => setTimeout(r, 250));
+    try {
+      const r = await fetch(API + "/api/login", { method: "POST", headers: { "x-s217-key": hash } });
+      if (r.status === 429) return { error: "Too many attempts — try again in 15 minutes" };
+      if (!r.ok) return { error: "Incorrect code" };
+      const j = await r.json();
+      return { user: j.user };
+    } catch (_e) {
+      return { error: "Booking engine unreachable — try again shortly" };
+    }
+  }
   async function tryUnlock() {
     const input = document.getElementById("gateInput");
-    const hash = await sha256Hex(input.value.trim());
-    if (GATE_USERS[hash]) {
-      accessUser = GATE_USERS[hash];
+    const hash = await sha256Hex(normalizeCode(input.value));
+    const res = await verifyKey(hash);
+    if (res.user) {
+      accessUser = res.user;
       sessionStorage.setItem(GATE_KEY, hash);
+      loginRecorded = true;
       unlock();
     } else {
       const gate = document.getElementById("gate");
-      document.getElementById("gateErr").textContent = "Incorrect code";
+      document.getElementById("gateErr").textContent = res.error;
       input.value = "";
       gate.classList.remove("shake");
       void gate.offsetWidth; // restart animation
@@ -677,12 +684,14 @@
     document.getElementById("gate").style.display = "none";
     document.getElementById("console").style.display = "block";
     checkStatus();
-    if (typeof recordLogin === "function") recordLogin();
   }
-  {
+  setTimeout(async () => {
     const saved = sessionStorage.getItem(GATE_KEY);
-    if (saved && GATE_USERS[saved]) { accessUser = GATE_USERS[saved]; unlock(); }
-  }
+    if (!saved) return;
+    const res = await verifyKey(saved);
+    if (res.user) { accessUser = res.user; loginRecorded = true; unlock(); }
+    else sessionStorage.removeItem(GATE_KEY);
+  }, 0);
 
   // ── API base: tunnel address published at /engine.json, falling back to
   // the operations machine itself. Every call carries the personal key.
