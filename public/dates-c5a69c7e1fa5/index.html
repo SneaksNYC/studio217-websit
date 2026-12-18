@@ -248,8 +248,7 @@
   <h1>Studio<span style="color:var(--accent)">217</span> · Dates</h1>
   <p>Private brief — enter your access code.</p>
   <input id="gateInput" type="password" autocomplete="off" placeholder="access code"
-         autocapitalize="characters" pattern="[0-9]*"
-         oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+         autocapitalize="characters"
          onkeydown="if(event.key==='Enter')tryUnlock()">
   <button onclick="tryUnlock()">Enter</button>
   <div id="gateErr"></div>

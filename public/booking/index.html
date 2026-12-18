@@ -592,7 +592,7 @@
             </div>
             <div>
               <label for="bkCcNum">Card number</label>
-              <input id="bkCcNum" autocapitalize="characters" placeholder="4111 1111 1111 1111" autocomplete="off" maxlength="23" />
+              <input id="bkCcNum" inputmode="numeric" autocomplete="cc-number" placeholder="4111 1111 1111 1111" maxlength="23" />
               <div id="ccHint" class="cc-hint"></div>
             </div>
             <div>
@@ -1114,6 +1114,8 @@
           line: bookLine,
           checkin: document.getElementById("checkin").value || null,
           checkout: document.getElementById("checkout").value || null,
+          city: (resolveCity(document.getElementById("city").value) || {}).code || null,
+          hotel_display_name: bookHotelName.replace(/[^A-Za-z0-9 &'\-./]/g, "").slice(0, 60) || null,
         }),
       });
       const data = await r.json();
@@ -1267,7 +1269,8 @@
       loyalty_number: document.getElementById("bkLoyalty").value.trim().toUpperCase() || null,
       corp_code: document.getElementById("bkCorp").value.trim().toUpperCase() || null,
       chain: bookChain || null,
-      access_user: accessUser || null,
+      expected_nightly: chosenRate.nightly,
+      expected_currency: chosenRate.currency,
       dry_run: dryRun,
     };
     if (gtype === "CC") {
@@ -1345,6 +1348,11 @@
     proceedBooking();
   }
 
+  function clearCard() {
+    for (const id of ["bkCcNum", "bkExpM", "bkExpY"]) document.getElementById(id).value = "";
+    document.getElementById("ccHint").textContent = "";
+  }
+
   async function proceedBooking() {
     const btn = document.getElementById("bkConfirmBtn");
     const prev = document.getElementById("bkPreviewBtn");
@@ -1374,9 +1382,15 @@
               : "Reservation confirmed — keep this reference for check-in.");
         res.appendChild(el("div", { class: "warn-note", style: { textAlign: "center" } }, note));
         btn.style.display = "none";
+        clearCard();
+      } else if (data.uncertain) {
+        res.appendChild(el("div", { class: "locator-box failed" }, data.message));
+        btn.style.display = "none";
+        clearCard();
       } else {
+        const last = (data.steps || []).filter(s => s.error).pop();
         res.appendChild(el("div", { class: "locator-box failed" },
-          `The reservation could not be completed (step "${data.failed_step || "?"}"). Nothing was booked — please retry from search.`));
+          `The reservation could not be completed${last ? ": " + last.error : ""}. Nothing was booked.`));
       }
     } catch (e) {
       res.appendChild(el("div", { class: "locator-box failed" }, `Reservation error: ${e.message}`));

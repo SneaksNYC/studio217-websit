@@ -5,10 +5,27 @@ const nextConfig = {
   },
   compress: true,
   poweredByHeader: false,
+  async headers() {
+    const locked = [
+      { key: 'X-Frame-Options', value: 'DENY' },
+      { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+    ]
+    return [
+      { source: '/hotels', headers: locked },
+      { source: '/hotels/:path*', headers: locked },
+      { source: '/booking', headers: locked },
+      { source: '/booking/:path*', headers: locked },
+    ]
+  },
   async rewrites() {
     return [
       // Unlisted reservations console (static page in public/)
       { source: '/booking', destination: '/booking/index.html' },
+      // Public hotel booking page (static page in public/)
+      { source: '/hotels', destination: '/hotels/index.html' },
       // Private ops dashboard (unlisted path, gated by access code)
       { source: '/ops-6831ad7fe284', destination: '/ops-6831ad7fe284/index.html' },
       // Private Algerian-dates business brief (unlisted path, gated by access code)
