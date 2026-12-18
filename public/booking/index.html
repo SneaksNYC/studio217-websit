@@ -438,7 +438,14 @@
       <label for="rooms">Guests</label>
       <input id="rooms" type="number" min="1" max="4" value="1" required />
     </div>
-    <div class="wide" style="grid-column: span 4;">
+    <div style="grid-column: span 2;">
+      <label for="hotelGroup">Hotel group</label>
+      <select id="hotelGroup">
+        <option value="">Any hotel</option><option>Marriott</option><option>IHG</option><option>Hilton</option>
+        <option>Hyatt</option><option>Accor</option><option>Wyndham</option>
+      </select>
+    </div>
+    <div class="wide" style="grid-column: span 2;">
       <label for="hotelName">Hotel name (optional)</label>
       <input id="hotelName" placeholder="MARRIOTT" style="text-transform: uppercase;" />
     </div>
@@ -908,6 +915,19 @@
     checkStatus();
   }
 
+  // Sabre chain codes per hotel group, each checked against live results (18 Dec 2026)
+  const HOTEL_GROUPS = {
+    Marriott: ["MC","RZ","WI","SI","LC","WH","EB","MD","AR","BR","AK","AL","OX","RC","XV","FN","TO"],
+    IHG: ["IC","HI","CP","IN","KC","YO","VN"],
+    Hilton: ["HH","WA","CN","DT","ES","HX","GI","QQ","UP","PY"],
+    Hyatt: ["HY"],
+    Accor: ["RT","SB","PU","FA","YR"],
+    Wyndham: ["WY","RA","DI","HJ","BU","TL"],
+  };
+  function groupChains() {
+    return HOTEL_GROUPS[document.getElementById("hotelGroup").value] || [];
+  }
+
   async function doSearch() {
     const resolved = resolveCity(document.getElementById("city").value);
     if (!resolved) {
@@ -932,6 +952,7 @@
       checkout: document.getElementById("checkout").value,
       guests: guestCount(),
       hotel_name: document.getElementById("hotelName").value.trim() || null,
+      chains: groupChains(),
     };
 
     try {

@@ -554,6 +554,24 @@
       .index ul { grid-template-columns: repeat(2, max-content); column-gap: 28px; }
       footer.site { flex-direction: column; }
     }
+
+    /* hotel group choice */
+    fieldset.groups {
+      border: 0; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+    }
+    fieldset.groups legend {
+      float: left; margin-right: 8px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--earth);
+    }
+    fieldset.groups label { margin: 0; letter-spacing: 0; text-transform: none; cursor: pointer; }
+    fieldset.groups input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    fieldset.groups span {
+      display: inline-block; padding: 7px 16px; border: 1px solid var(--stone); border-radius: 100px;
+      font-size: 13px; color: var(--earth); background: var(--paper); transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    fieldset.groups label:hover span { border-color: var(--gold); }
+    fieldset.groups input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    fieldset.groups input:focus-visible + span { box-shadow: 0 0 0 3px rgba(160,120,72,0.25); }
+    @media (max-width: 860px) { fieldset.groups legend { float: none; width: 100%; margin-bottom: 4px; } }
   </style>
 </head>
 <body>
@@ -616,6 +634,16 @@
     </div>
     <button class="go" id="searchBtn" type="submit">Search stays</button>
   </form>
+  <fieldset class="groups">
+    <legend>Hotel group</legend>
+    <label><input type="radio" name="hgroup" value="" checked /><span>Any hotel</span></label>
+    <label><input type="radio" name="hgroup" value="Marriott" /><span>Marriott</span></label>
+    <label><input type="radio" name="hgroup" value="IHG" /><span>IHG</span></label>
+    <label><input type="radio" name="hgroup" value="Hilton" /><span>Hilton</span></label>
+    <label><input type="radio" name="hgroup" value="Hyatt" /><span>Hyatt</span></label>
+    <label><input type="radio" name="hgroup" value="Accor" /><span>Accor</span></label>
+    <label><input type="radio" name="hgroup" value="Wyndham" /><span>Wyndham</span></label>
+  </fieldset>
   <div class="finder-foot">
     <div>
       <button type="button" class="linkish" onclick="document.getElementById('hotelNameWrap').classList.toggle('open'); document.getElementById('hotelName').focus();">Looking for a specific hotel?</button>
@@ -1115,6 +1143,20 @@
     }
   })();
 
+  // Sabre chain codes per hotel group, each checked against live results (18 Dec 2026)
+  const HOTEL_GROUPS = {
+    Marriott: ["MC","RZ","WI","SI","LC","WH","EB","MD","AR","BR","AK","AL","OX","RC","XV","FN","TO"],
+    IHG: ["IC","HI","CP","IN","KC","YO","VN"],
+    Hilton: ["HH","WA","CN","DT","ES","HX","GI","QQ","UP","PY"],
+    Hyatt: ["HY"],
+    Accor: ["RT","SB","PU","FA","YR"],
+    Wyndham: ["WY","RA","DI","HJ","BU","TL"],
+  };
+  function groupChains() {
+    const picked = document.querySelector('input[name="hgroup"]:checked');
+    return (picked && HOTEL_GROUPS[picked.value]) || [];
+  }
+
   async function doSearch() {
     const resolved = resolveCity(document.getElementById("city").value);
     if (!resolved) {
@@ -1139,6 +1181,7 @@
       checkout: document.getElementById("checkout").value,
       guests: guestCount(),
       hotel_name: document.getElementById("hotelName").value.trim() || null,
+      chains: groupChains(),
     };
 
     try {
