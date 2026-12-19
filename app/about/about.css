@@ -1,0 +1,85 @@
+/* Hallmark · shape: Routing desk (about) · genre: editorial · theme: custom · redesign: full · job: hire · tokens: app/globals.css */
+
+.about-intro { padding-block: var(--space-6) var(--section-pad); }
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-6);
+  align-items: end;
+}
+.about-intro h1 {
+  grid-column: 1 / span 6;
+  font-weight: 600;
+  font-size: var(--step-5);
+  line-height: 0.98;
+  letter-spacing: var(--tracking-display);
+  max-width: 10ch;
+  text-wrap: balance;
+}
+.about-intro-copy { grid-column: 8 / -1; display: grid; row-gap: var(--space-4); color: var(--surface-fg-2); }
+.about-intro-copy strong { color: var(--surface-fg); font-weight: 600; }
+.about-lead { font-size: var(--step-1); line-height: 1.45; color: var(--surface-fg); }
+
+.about-section { padding-block: clamp(56px, 8vw, 128px); }
+.about-section + .about-section { border-top: var(--hair) solid var(--rule-soft); }
+.about-title {
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  margin-top: clamp(32px, 5vw, 64px);
+}
+.about-cell { padding-block: var(--space-5) var(--space-7); border-top: var(--hair) solid var(--rule); }
+.about-cell h3 { font-size: var(--step-1); line-height: 1.15; letter-spacing: -0.015em; }
+.about-cell p { margin-top: var(--space-3); max-width: 46ch; color: var(--ink-2); }
+
+.about-serve { background: var(--paper-2); }
+.about-split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-6);
+}
+.about-split > div { grid-column: 1 / span 5; }
+.about-note { margin-top: var(--space-4); color: var(--ink-2); }
+.serve-list { grid-column: 7 / -1; border-bottom: var(--hair) solid var(--rule); }
+.serve-list li { padding-block: var(--space-5); border-top: var(--hair) solid var(--rule); }
+.serve-list strong { font-family: var(--font-display); font-weight: 600; }
+
+.faq { margin-top: clamp(32px, 5vw, 64px); border-bottom: var(--hair) solid var(--rule); }
+.faq-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-3);
+  padding-block: var(--space-5) var(--space-6);
+  border-top: var(--hair) solid var(--rule);
+}
+.faq-row h3 { grid-column: 1 / span 5; font-size: var(--step-1); line-height: 1.2; letter-spacing: -0.015em; }
+.faq-row p { grid-column: 7 / -1; max-width: 60ch; color: var(--ink-2); }
+
+.about-cta { padding-block: clamp(64px, 9vw, 136px); }
+.about-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-5);
+  justify-items: start;
+}
+.about-cta-grid > * { grid-column: 1 / span 8; }
+.about-cta .about-title { font-size: var(--step-4); }
+.about-cta p { font-size: var(--step-1); color: var(--surface-fg-2); }
+.about-cta .button { margin-top: var(--space-4); }
+
+@media (max-width: 860px) {
+  .about-intro h1, .about-intro-copy, .about-split > div, .serve-list, .faq-row h3, .faq-row p, .about-cta-grid > * { grid-column: 1 / -1; }
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+}
