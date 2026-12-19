@@ -1,7 +1,7 @@
 .hero-rack { overflow: visible; cursor: default; }
 .hero-rack path {
-  fill: #2589D8;
-  stroke: #E4F0FA;
+  fill: var(--sand);
+  stroke: var(--espresso);
   stroke-width: 1.4;
   vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
@@ -11,8 +11,8 @@
 }
 .hero-rack .nf { fill: none; }
 .hero-rack .fo { stroke: none; }
-.hero-rack .sil { stroke: #FFFFFF; stroke-width: 1.7; }
-.hero-rack .lo { stroke: #A9CFF0; stroke-width: 1.25; }
+.hero-rack .sil { stroke: var(--ink); stroke-width: 1.7; }
+.hero-rack .lo { stroke: var(--taupe); stroke-width: 1.25; }
 .hero-rack .hi { stroke: #FF783D; stroke-width: 2.4; }
 .hero-rack .envelope {
   --draw-delay: calc(.48s + var(--slot)*.065s);
@@ -35,14 +35,14 @@
   to { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
 @keyframes hr-lift { from { transform: translateY(25px); } to { transform: translateY(0); } }
-@keyframes hr-warm { from { stroke: #FFFFFF; stroke-width: 1.7; } to { stroke: #FF783D; stroke-width: 2.4; } }
+@keyframes hr-warm { from { stroke: #1E1A17; stroke-width: 1.7; } to { stroke: #FF783D; stroke-width: 2.4; } }
 @keyframes hr-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
 .hero-rack .envelope:hover .hover-lift { transform: translateY(-12px); }
 .hero-rack .envelope:hover .hover-lift .sil { stroke: #FF783D; }
 .hero-rack:has(.envelope:hover) .float { animation-play-state: paused; }
 /* Only the envelope under the pointer stands up: the resting lifted one drops back into its slot. */
 .hero-rack:has(.envelope:hover) .envelope:not(:hover) .lift { transform: translateY(25px); }
-.hero-rack:has(.envelope:hover) .envelope:not(:hover) .hi { stroke: #FFFFFF; stroke-width: 1.7; }
+.hero-rack:has(.envelope:hover) .envelope:not(:hover) .hi { stroke: var(--ink); stroke-width: 1.7; }
 @media (prefers-reduced-motion: reduce) {
   .hero-rack path, .hero-rack .envelope, .hero-rack .lift, .hero-rack .float { animation: none; }
   .hero-rack .hover-lift { transition: none; }

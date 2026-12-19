@@ -109,7 +109,7 @@
 .stop-track.is-open { width: calc(100% - 28px); }
 .stop-track svg { width: 100%; height: 100%; overflow: visible; }
 .stop-track line {
-  stroke: var(--blue-deep);
+  stroke: var(--espresso);
   stroke-width: 4;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;

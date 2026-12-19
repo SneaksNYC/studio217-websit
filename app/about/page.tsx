@@ -132,7 +132,7 @@ export default function AboutPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }} />
 
-      <div className="surface-blue">
+      <div className="surface-sand">
         <SiteHeader page="about" />
         <section className="about-intro" aria-labelledby="about-title">
           <div className="container about-intro-grid">
@@ -206,7 +206,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="about-cta surface-blue" aria-labelledby="cta-title">
+        <section className="about-cta surface-sand" aria-labelledby="cta-title">
           <div className="container about-cta-grid">
             <h2 id="cta-title" className="about-title">
               Ready to automate your travel business with AI?

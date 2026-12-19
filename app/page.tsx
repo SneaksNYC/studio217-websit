@@ -48,7 +48,7 @@ const INDUSTRIES = [
 export default function Home() {
   return (
     <>
-      <div className="surface-blue">
+      <div className="surface-sand">
         <SiteHeader page="home" />
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-grid">
@@ -144,7 +144,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="contact surface-blue" aria-labelledby="contact-title">
+        <section id="contact" className="contact surface-sand" aria-labelledby="contact-title">
           <div className="container contact-grid">
             <h2 id="contact-title" className="section-title">
               Tell us what you want to build

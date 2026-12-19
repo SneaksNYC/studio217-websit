@@ -79,10 +79,10 @@
       --oat-2: #DED8C5;
       --oat-rule: #CBC2AA;
       --card:  #F5F2EA;
-      --brand-blue: #2589D8;
-      --coffee: #1A66A8;
-      --coffee-deep: #0F2A44;
-      --coffee-soft: #C9D8E8;
+      --sand: #CDBB9C;
+      --coffee: #3A3129;
+      --coffee-deep: #211C17;
+      --coffee-soft: #D9CBB4;
       --tangerine: #FF783D;
       --tangerine-ink: #A3400D;
       --tangerine-tint: #FFE4D6;
@@ -102,7 +102,7 @@
       --stone: var(--oat-rule);
       --ash:   var(--ink-2);
       --earth: var(--ink-2);
-      --ink:   #14202E;
+      --ink:   #1E1A17;
       --gold:  var(--coffee);
       --gold-dark: var(--coffee-deep);
       --ok:  #356B44;
@@ -122,7 +122,7 @@
       font-synthesis: none;
     }
     h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.02em; }
-    ::selection { background: rgba(242,140,40,0.3); color: var(--ink); }
+    ::selection { background: rgba(255,120,61,0.3); color: var(--ink); }
     :focus-visible { outline: 2px solid var(--coffee); outline-offset: 2px; }
 
     /* ─── Password gate ─── */
@@ -178,11 +178,11 @@
     .status {
       font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
       padding: 5px 12px; border-radius: 0;
-      border: 1px solid rgba(184,195,206,0.5); color: var(--coffee-soft); background: transparent;
+      border: 1px solid rgba(217,203,180,0.5); color: var(--coffee-soft); background: transparent;
     }
     .status.ok  { color: var(--ok);  border-color: var(--ok-line);  background: var(--ok-tint); }
     .status.bad { color: var(--err); border-color: var(--err-line); background: var(--err-tint); }
-    header button.ghost { color: var(--oat); border-color: rgba(184,195,206,0.5); margin-left: 6px; }
+    header button.ghost { color: var(--oat); border-color: rgba(217,203,180,0.5); margin-left: 6px; }
     header button.ghost:hover { color: var(--oat); border-color: var(--tangerine); }
 
     main { max-width: 1060px; margin: 0 auto; padding: 44px 48px 90px; }
@@ -245,7 +245,7 @@
     button.primary:disabled { opacity: 0.45; cursor: wait; }
     /* the final-commit action: deep blue with a tangerine base marker */
     button.gold { background: var(--coffee-deep); border-color: var(--coffee-deep); box-shadow: inset 0 -3px 0 var(--tangerine); }
-    button.gold:hover { background: #16202B; border-color: #16202B; }
+    button.gold:hover { background: #211C17; border-color: #211C17; }
     button.primary:focus-visible, #gate button:focus-visible { outline: 2px solid var(--tangerine); outline-offset: -5px; }
     button.ghost {
       background: transparent; cursor: pointer; font-size: 12.5px; padding: 6px 14px; width: auto;
@@ -290,7 +290,7 @@
     .err { color: var(--err); font-weight: 500; }
 
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(30,42,54,0.45); backdrop-filter: blur(2px);
+      position: fixed; inset: 0; background: rgba(30,26,23,0.45); backdrop-filter: blur(2px);
       display: none; align-items: center; justify-content: center; z-index: 10;
     }
     .modal {
@@ -363,7 +363,7 @@
     .hc-note { margin-top: 14px; color: var(--ash); font-family: var(--serif); font-size: 14.5px; line-height: 1.6; }
     .nr-overlay {
       position: fixed; inset: 0; z-index: 30;
-      background: rgba(30,42,54,0.55); backdrop-filter: blur(2px);
+      background: rgba(30,26,23,0.55); backdrop-filter: blur(2px);
       display: none; align-items: center; justify-content: center;
     }
     .nr-card {
@@ -551,7 +551,7 @@
     }
     .linkish {
       background: none; border: 0; padding: 0; width: auto; color: var(--coffee); cursor: pointer; font-weight: 500;
-      font-size: 13px; text-decoration: underline; text-decoration-color: rgba(47,66,86,0.35); text-underline-offset: 4px;
+      font-size: 13px; text-decoration: underline; text-decoration-color: rgba(58,49,41,0.35); text-underline-offset: 4px;
     }
     .linkish:hover { text-decoration-color: var(--coffee); }
     #hotelNameWrap { display: none; margin-top: 10px; max-width: 360px; }
@@ -625,8 +625,8 @@
     footer.site .mark { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; color: var(--oat); display: block; margin-bottom: 2px; }
     header .brand .amp + span, header .brand em { font-style: normal; font-weight: 500; color: var(--coffee-soft); }
     header .sub { color: var(--coffee-soft); font-size: 11px; letter-spacing: 0.16em; }
-    .status { font-size: 11px; letter-spacing: 0.1em; color: var(--oat); border-color: rgba(184,195,206,0.5); background: transparent; padding: 6px 14px; }
-    .status.ok { color: var(--oat); border-color: rgba(184,195,206,0.5); background: transparent; }
+    .status { font-size: 11px; letter-spacing: 0.1em; color: var(--oat); border-color: rgba(217,203,180,0.5); background: transparent; padding: 6px 14px; }
+    .status.ok { color: var(--oat); border-color: rgba(217,203,180,0.5); background: transparent; }
     .status.ok::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--tangerine); margin-right: 8px; vertical-align: 1px; }
     .status:empty { visibility: hidden; }
     @media (prefers-reduced-motion: no-preference) {
@@ -688,7 +688,7 @@
     @media (max-width: 600px) { header .brand .logo { height: 22px; } }
     footer .mark .logo { display: inline-block; height: 22px; width: auto; vertical-align: -3px; }
     footer .mark em { font-style: normal; font-weight: 500; color: var(--coffee-soft); }
-    /* Header band in the deeper blue #1A66A8: every header text is small, and white on #2589D8 is only 3.7:1 */
+    /* Header band in espresso, like the main site's header bar: header text in white */
     header { background: var(--coffee); color: #FFFFFF; }
     header .brand, header .brand em, header .sub, header button.ghost, header button.ghost:hover { color: #FFFFFF; }
     header .status, header button.ghost { border-color: rgba(255, 255, 255, 0.7); }
