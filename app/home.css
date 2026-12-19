@@ -41,7 +41,7 @@
   margin-top: var(--space-7);
 }
 .hero-figure { grid-column: 8 / -1; grid-row: 1; margin-right: calc(var(--gutter) * -1); }
-.hero-figure img { width: 100%; }
+.hero-figure img, .hero-figure svg { width: 100%; height: auto; display: block; }
 
 @media (max-width: 960px) {
   .hero-copy, .hero-figure { grid-column: 1 / -1; grid-row: auto; }
@@ -109,7 +109,7 @@
 .stop-track.is-open { width: calc(100% - 28px); }
 .stop-track svg { width: 100%; height: 100%; overflow: visible; }
 .stop-track line {
-  stroke: var(--blue);
+  stroke: var(--blue-deep);
   stroke-width: 4;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
@@ -125,12 +125,12 @@
   font-size: 22px;
   font-weight: 600;
 }
-.stop-mark.is-focal circle { fill: var(--blue); stroke: var(--blue); }
-.stop-mark.is-focal text { fill: var(--on-blue); }
+.stop-mark.is-focal circle { fill: var(--tangerine); stroke: var(--ink); }
+.stop-mark.is-focal text { fill: var(--ink); }
 
 .stop-copy { margin-top: var(--space-6); max-width: 34ch; }
 .stop h3 { font-size: var(--step-2); line-height: 1.1; letter-spacing: var(--tracking-heading); }
-.stop.is-focal h3 { color: var(--blue); }
+.stop.is-focal h3 { color: var(--tangerine-ink); }
 .stop p { margin-top: var(--space-3); color: var(--ink-2); }
 
 @media (max-width: 760px) {
@@ -184,7 +184,7 @@
   font-family: var(--font-body);
   font-size: clamp(6rem, 3rem + 10vw, 13rem);
   line-height: 0.8;
-  color: var(--blue);
+  color: var(--tangerine);
 }
 .quote blockquote { grid-column: 3 / span 10; grid-row: 1; }
 .quote blockquote p {
@@ -196,7 +196,7 @@
   max-width: 28ch;
   text-wrap: balance;
 }
-.quote blockquote p::after { content: "\201D"; color: var(--blue); }
+.quote blockquote p::after { content: "\201D"; color: var(--tangerine-ink); }
 .quote figcaption {
   grid-column: 3 / span 7;
   grid-row: 2;
@@ -257,14 +257,14 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: var(--tracking-display);
-  color: var(--on-blue);
+  color: var(--surface-fg);
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.12em;
   overflow-wrap: anywhere;
   transition: text-decoration-color var(--dur-mid) var(--ease-out), color var(--dur-mid) var(--ease-out);
 }
-.contact-email:hover { color: var(--signal); text-decoration-color: var(--signal); }
+.contact-email:hover { text-decoration-color: var(--tangerine); text-decoration-thickness: 4px; }
 @media (max-width: 760px) {
   .contact .section-title, .contact-lead { grid-column: 1 / -1; }
 }

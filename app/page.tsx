@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './home.css'
+import HeroRack from './_components/HeroRack'
 import ProcessRoute from './_components/ProcessRoute'
 import { CONTACT_EMAIL, SiteFooter, SiteHeader } from './_components/SiteChrome'
 
@@ -64,12 +65,7 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-figure">
-              <img
-                src="/brand/hero-sorter.svg"
-                width={532}
-                height={392}
-                alt="Line drawing of a desk letter rack holding twelve envelopes, with one envelope lifted out of its slot and highlighted."
-              />
+              <HeroRack />
             </div>
           </div>
         </section>

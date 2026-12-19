@@ -1,0 +1,49 @@
+.hero-rack { overflow: visible; cursor: default; }
+.hero-rack path {
+  fill: #2589D8;
+  stroke: #E4F0FA;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+  animation: hr-draw .46s ease-out var(--draw-delay, 0s) backwards;
+}
+.hero-rack .nf { fill: none; }
+.hero-rack .fo { stroke: none; }
+.hero-rack .sil { stroke: #FFFFFF; stroke-width: 1.7; }
+.hero-rack .lo { stroke: #A9CFF0; stroke-width: 1.25; }
+.hero-rack .hi { stroke: #FF783D; stroke-width: 2.4; }
+.hero-rack .envelope {
+  --draw-delay: calc(.48s + var(--slot)*.065s);
+  pointer-events: visibleFill;
+  /* No hover until the entire intro has finished. */
+  animation: hr-ready 2.5s step-end backwards;
+}
+.hero-rack .envelope .sil { pointer-events: inherit; }
+.hero-rack .lift { animation: hr-lift .8s cubic-bezier(.4,0,.2,1) 1.7s backwards; }
+.hero-rack .float { animation: hr-float 5.6s ease-in-out 2.5s infinite; }
+.hero-rack .hi {
+  animation: hr-draw .46s ease-out var(--draw-delay) backwards, hr-warm .8s ease-in-out 1.7s backwards;
+}
+.hero-rack .hover-lift { transition: transform 260ms ease-out; }
+.hero-rack .hover-lift .sil { transition: stroke 260ms ease-out; }
+@keyframes hr-ready { from { pointer-events: none; } to { pointer-events: visibleFill; } }
+@keyframes hr-draw {
+  from { stroke-dasharray: 2 2; stroke-dashoffset: 2; }
+  99.999% { stroke-dasharray: 2 2; stroke-dashoffset: 0; }
+  to { stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+@keyframes hr-lift { from { transform: translateY(25px); } to { transform: translateY(0); } }
+@keyframes hr-warm { from { stroke: #FFFFFF; stroke-width: 1.7; } to { stroke: #FF783D; stroke-width: 2.4; } }
+@keyframes hr-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@media (any-hover: hover) {
+  .hero-rack .envelope:hover .hover-lift { transform: translateY(-12px); }
+  .hero-rack .envelope:hover .hover-lift .sil { stroke: #FF783D; }
+  .hero-rack:has(.envelope:hover) .float { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rack path, .hero-rack .envelope, .hero-rack .lift, .hero-rack .float { animation: none; }
+  .hero-rack .hover-lift { transition: none; }
+  .hero-rack .envelope:hover .hover-lift { transform: none; }
+}

@@ -1,33 +1,35 @@
 /* Hallmark · shape: Routing desk (route diagram plus ruled index) · genre: editorial · theme: custom · redesign: full · job: hire · idea: "a well-run operations desk, printed like a timetable" · vibe: "practitioner, ruled, one ink, unhurried New York"
- * paper: #EEF0EC · accent: #1D33A8 · display: Familjen Grotesk · body: Source Serif 4 · hero: reflex-blue field, headline left, hairline letter rack right · nav: wordmark left, four links and one action right · footer: deep-blue band, wordmark and slogan over links · imagery: none (one hairline drawing, one route diagram) · signature: the letter rack with one envelope lifted, and the process drawn as a route line
+ * paper: #E9E5D6 oat · brand blue: #2589D8 (text-level shade #1A66A8) · accent: #FF783D tangerine (brand codes from Habib, 19 Dec 2026) · display: Familjen Grotesk · body: Source Serif 4 · hero: reflex-blue field, headline left, hairline letter rack right · nav: wordmark left, four links and one action right · footer: deep-blue band, wordmark and slogan over links · imagery: none (one hairline drawing, one route diagram) · signature: the letter rack with one envelope lifted, and the process drawn as a route line
  * axes: cool paper/grotesk/reflex blue · posture: Settled · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: P, the copy had to stay inside the old page's claims; the argument lives in the route line that never ends ("we stay") and the rack drawing */
 /* Hallmark · deal declined (Broadside, Formwork, Brutal: photograph-led, and the site has no photography); custom direction from the impeccable world derivation in design/BRIEF.md */
 
 :root {
   /* colour */
-  --blue: #1D33A8;
-  --blue-deep: #14247A;
-  --blue-soft: #C9D0F5;
-  --blue-tint: #DDE2F7;
-  --signal: #FFD447;
-  --on-blue: #F6F7F3;
-  --ink-50: #F6F7F4;
-  --ink-100: #EEF0EC;
-  --ink-200: #E1E4DF;
-  --ink-300: #C9CDD3;
-  --ink-400: #9CA1B1;
-  --ink-500: #707690;
-  --ink-600: #525873;
-  --ink-700: #3B405A;
-  --ink-800: #262A43;
-  --ink-900: #171A31;
-  --ink-950: #10132A;
+  --blue: #2589D8;
+  --blue-deep: #1A66A8;
+  --navy: #0F2A44;
+  --navy-soft: #C9D8E8;
+  --on-blue: #FFFFFF;
+  --tangerine: #FF783D;
+  --tangerine-ink: #A3400D;
+  --tangerine-soft: rgba(255, 120, 61, 0.3);
+  --ink-50: #F5F2EA;
+  --ink-100: #E9E5D6;
+  --ink-200: #DED8C5;
+  --ink-300: #CBC2AA;
+  --ink-400: #9C957F;
+  --ink-500: #79756A;
+  --ink-600: #565447;
+  --ink-700: #3F3D34;
+  --ink-800: #22303E;
+  --ink-900: #14202E;
+  --ink-950: #0B1520;
   --paper: var(--ink-100);
   --paper-2: var(--ink-200);
-  --ink: var(--ink-950);
-  --ink-2: var(--ink-700);
-  --rule: var(--ink-950);
+  --ink: var(--ink-900);
+  --ink-2: var(--ink-600);
+  --rule: var(--ink-900);
   --rule-soft: var(--ink-300);
 
   /* type */
@@ -72,33 +74,33 @@
   --surface-fg: var(--ink);
   --surface-fg-2: var(--ink-2);
   --surface-rule: var(--rule);
-  --focus: var(--blue);
-  --button-bg: var(--blue);
+  --focus: var(--blue-deep);
+  --button-bg: var(--blue-deep);
   --button-fg: var(--on-blue);
-  --button-bg-hover: var(--blue-deep);
-  --link: var(--blue);
+  --button-bg-hover: var(--navy);
+  --link: var(--blue-deep);
 }
 
 .surface-blue {
   --surface-bg: var(--blue);
   --surface-fg: var(--on-blue);
-  --surface-fg-2: var(--blue-soft);
-  --surface-rule: var(--blue-soft);
-  --focus: var(--signal);
+  --surface-fg-2: var(--on-blue);
+  --surface-rule: rgba(255, 255, 255, 0.6);
+  --focus: var(--on-blue);
   --button-bg: var(--on-blue);
   --button-fg: var(--ink);
-  --button-bg-hover: var(--signal);
+  --button-bg-hover: var(--tangerine);
   --link: var(--on-blue);
   background: var(--surface-bg);
   color: var(--surface-fg);
 }
 
 .surface-deep {
-  --surface-bg: var(--blue-deep);
+  --surface-bg: var(--navy);
   --surface-fg: var(--on-blue);
-  --surface-fg-2: var(--blue-soft);
-  --surface-rule: var(--blue-soft);
-  --focus: var(--signal);
+  --surface-fg-2: var(--navy-soft);
+  --surface-rule: var(--navy-soft);
+  --focus: var(--tangerine);
   --link: var(--on-blue);
   background: var(--surface-bg);
   color: var(--surface-fg);
@@ -122,9 +124,9 @@ body {
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  caret-color: var(--blue);
+  caret-color: var(--blue-deep);
 }
-::selection { background: var(--signal); color: var(--ink); }
+::selection { background: var(--tangerine-soft); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 h1, h2, h3 {
@@ -166,7 +168,7 @@ button, input, select, textarea { font: inherit; }
   top: var(--space-4);
   z-index: 10;
   padding: var(--space-3) var(--space-4);
-  background: var(--signal);
+  background: var(--tangerine);
   color: var(--ink);
   font-family: var(--font-display);
   font-weight: 600;
@@ -231,6 +233,7 @@ button, input, select, textarea { font: inherit; }
   color: var(--surface-fg);
   text-decoration: none;
 }
+.wordmark .logo { display: block; height: 1.1em; width: auto; }
 .site-nav { grid-area: links; justify-self: end; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); }
 .site-nav a {

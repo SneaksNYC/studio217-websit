@@ -1,3 +1,5 @@
+import Logo from './Logo'
+
 type Page = 'home' | 'about'
 
 const CONTACT_EMAIL = 'hello@studio217.ai'
@@ -10,8 +12,8 @@ export function SiteHeader({ page }: { page: Page }) {
         Skip to content
       </a>
       <div className="container">
-        <a className="wordmark" href="/" aria-label="STUDIO217 home">
-          STUDIO217
+        <a className="wordmark" href="/" aria-label="studio217 home">
+          <Logo />
         </a>
         <nav className="site-nav" aria-label="Main">
           <ul>
@@ -44,8 +46,8 @@ export function SiteFooter() {
     <footer className="site-footer surface-deep">
       <div className="container">
         <div className="footer-brand">
-          <a className="wordmark" href="/">
-            STUDIO217
+          <a className="wordmark" href="/" aria-label="studio217 home">
+            <Logo />
           </a>
           <p className="footer-slogan">We build what we use ourselves</p>
         </div>
