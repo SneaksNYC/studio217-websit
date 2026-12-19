@@ -37,11 +37,9 @@
 @keyframes hr-lift { from { transform: translateY(25px); } to { transform: translateY(0); } }
 @keyframes hr-warm { from { stroke: #FFFFFF; stroke-width: 1.7; } to { stroke: #FF783D; stroke-width: 2.4; } }
 @keyframes hr-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
-@media (any-hover: hover) {
-  .hero-rack .envelope:hover .hover-lift { transform: translateY(-12px); }
-  .hero-rack .envelope:hover .hover-lift .sil { stroke: #FF783D; }
-  .hero-rack:has(.envelope:hover) .float { animation-play-state: paused; }
-}
+.hero-rack .envelope:hover .hover-lift { transform: translateY(-12px); }
+.hero-rack .envelope:hover .hover-lift .sil { stroke: #FF783D; }
+.hero-rack:has(.envelope:hover) .float { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .hero-rack path, .hero-rack .envelope, .hero-rack .lift, .hero-rack .float { animation: none; }
   .hero-rack .hover-lift { transition: none; }
