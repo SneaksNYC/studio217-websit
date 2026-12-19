@@ -137,7 +137,7 @@ export default function AboutPage() {
         <section className="about-intro" aria-labelledby="about-title">
           <div className="container about-intro-grid">
             <h1 id="about-title">About Studio217</h1>
-            <div className="about-intro-copy">
+            <div className="about-intro-copy slab slab-end">
               <p className="about-lead">
                 Studio217 is an AI automation agency based in New York City. We build AI-powered customer service and
                 workflow automation tools for travel agencies and tour operators.
@@ -211,7 +211,7 @@ export default function AboutPage() {
             <h2 id="cta-title" className="about-title">
               Ready to automate your travel business with AI?
             </h2>
-            <p>Let&apos;s talk about your workflows and where AI can help.</p>
+            <p className="slab">Let&apos;s talk about your workflows and where AI can help.</p>
             <a className="button" href={`mailto:${CONTACT_EMAIL}`}>
               Contact Studio217
             </a>

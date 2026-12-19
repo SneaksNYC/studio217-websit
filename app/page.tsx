@@ -54,7 +54,7 @@ export default function Home() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <h1 id="hero-title">We build what we use ourselves.</h1>
-              <p className="hero-lead">STUDIO217 is a New York agency for customer experience, AI tools and growth.</p>
+              <p className="hero-lead slab">STUDIO217 is a New York agency for customer experience, AI tools and growth.</p>
               <div className="hero-actions">
                 <a className="button" href="#contact">
                   Start a project
@@ -149,7 +149,7 @@ export default function Home() {
             <h2 id="contact-title" className="section-title">
               Tell us what you want to build
             </h2>
-            <p className="contact-lead">Strategy, technology or growth: write to us and we&apos;ll work it out together.</p>
+            <p className="contact-lead slab">Strategy, technology or growth: write to us and we&apos;ll work it out together.</p>
             <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}
             </a>

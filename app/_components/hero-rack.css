@@ -26,8 +26,8 @@
 .hero-rack .hi {
   animation: hr-draw .46s ease-out var(--draw-delay) backwards, hr-warm .8s ease-in-out 1.7s backwards;
 }
-.hero-rack .hover-lift { transition: transform 260ms ease-out; }
-.hero-rack .hover-lift .sil { transition: stroke 260ms ease-out; }
+.hero-rack .hover-lift, .hero-rack .lift { transition: transform 260ms ease-out; }
+.hero-rack .hover-lift .sil { transition: stroke 260ms ease-out, stroke-width 260ms ease-out; }
 @keyframes hr-ready { from { pointer-events: none; } to { pointer-events: visibleFill; } }
 @keyframes hr-draw {
   from { stroke-dasharray: 2 2; stroke-dashoffset: 2; }
@@ -40,8 +40,13 @@
 .hero-rack .envelope:hover .hover-lift { transform: translateY(-12px); }
 .hero-rack .envelope:hover .hover-lift .sil { stroke: #FF783D; }
 .hero-rack:has(.envelope:hover) .float { animation-play-state: paused; }
+/* Only the envelope under the pointer stands up: the resting lifted one drops back into its slot. */
+.hero-rack:has(.envelope:hover) .envelope:not(:hover) .lift { transform: translateY(25px); }
+.hero-rack:has(.envelope:hover) .envelope:not(:hover) .hi { stroke: #FFFFFF; stroke-width: 1.7; }
 @media (prefers-reduced-motion: reduce) {
   .hero-rack path, .hero-rack .envelope, .hero-rack .lift, .hero-rack .float { animation: none; }
   .hero-rack .hover-lift { transition: none; }
   .hero-rack .envelope:hover .hover-lift { transform: none; }
+  .hero-rack .lift { transition: none; }
+  .hero-rack:has(.envelope:hover) .envelope:not(:hover) .lift { transform: none; }
 }
