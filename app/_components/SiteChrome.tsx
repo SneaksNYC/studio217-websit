@@ -58,6 +58,11 @@ export function SiteFooter() {
             </a>
           </li>
           <li>
+            <a className="text-link" href="/hotels">
+              Hotel reservations
+            </a>
+          </li>
+          <li>
             <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}
             </a>
