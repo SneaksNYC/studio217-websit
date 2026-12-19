@@ -6,23 +6,53 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   async headers() {
-    const locked = [
-      { key: 'X-Frame-Options', value: 'DENY' },
-      { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+    // Next.js and the static booking pages run inline scripts, so script-src keeps 'unsafe-inline'.
+    // The booking engine sits behind a Cloudflare tunnel whose host changes; the private boards
+    // fall back to the engine on the operations machine itself.
+    const csp = ({ connect = [], style = [], font = [] } = {}) =>
+      [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline'",
+        ["style-src 'self' 'unsafe-inline'", ...style].join(' '),
+        "img-src 'self' data: blob:",
+        ["font-src 'self'", ...font].join(' '),
+        ["connect-src 'self' https://*.trycloudflare.com https://*.studio217.ai", ...connect].join(' '),
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+      ].join('; ')
+    const policy = (value) => ({ key: 'Content-Security-Policy', value })
+    const localEngine = 'http://127.0.0.1:8077'
+    const security = [
+      policy(csp()),
+      { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
       { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'X-Frame-Options', value: 'DENY' },
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-      { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+      {
+        key: 'Permissions-Policy',
+        value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
+      },
     ]
+    const opsPolicy = policy(csp({ connect: [localEngine] }))
+    const datesPolicy = policy(
+      csp({
+        connect: [localEngine],
+        style: ['https://fonts.googleapis.com'],
+        font: ['https://fonts.gstatic.com'],
+      }),
+    )
     const noindex = { key: 'X-Robots-Tag', value: 'noindex, nofollow' }
+    // Later entries override earlier ones for the same header.
     return [
-      { source: '/hotels', headers: locked },
-      { source: '/hotels/:path*', headers: locked },
-      { source: '/booking', headers: [...locked, noindex] },
-      { source: '/booking/:path*', headers: [...locked, noindex] },
-      { source: '/ops-6831ad7fe284', headers: [noindex] },
-      { source: '/ops-6831ad7fe284/:path*', headers: [noindex] },
-      { source: '/dates-c5a69c7e1fa5', headers: [noindex] },
-      { source: '/dates-c5a69c7e1fa5/:path*', headers: [noindex] },
+      { source: '/:path*', headers: security },
+      { source: '/booking', headers: [noindex] },
+      { source: '/booking/:path*', headers: [noindex] },
+      { source: '/ops-6831ad7fe284', headers: [opsPolicy, noindex] },
+      { source: '/ops-6831ad7fe284/:path*', headers: [opsPolicy, noindex] },
+      { source: '/dates-c5a69c7e1fa5', headers: [datesPolicy, noindex] },
+      { source: '/dates-c5a69c7e1fa5/:path*', headers: [datesPolicy, noindex] },
       { source: '/test', headers: [noindex] },
     ]
   },

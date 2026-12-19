@@ -6,9 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>STUDIO217 — Private Reservations</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
@@ -446,9 +444,14 @@
     header .status:not(.bad) { color: #FFFFFF; }
     header :focus-visible { outline-color: #FFFFFF; }
     #gate .gate-logo { display: block; height: 34px; width: auto; margin: 0 auto; }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 1000; padding: 10px 16px; background: var(--ink); color: #FFFFFF; font-weight: 600; }
+    .skip-link:focus { left: 12px; top: 12px; }
+    main:focus { outline: none; }
+    .fee-note { color: var(--ash); font-size: 12px; line-height: 1.5; margin-top: 10px; }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ─── Password gate ─── -->
 <div id="gate">
@@ -474,7 +477,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="hero">
     <h2>Find your stay</h2>
     <p>Live availability and instant confirmation, worldwide.</p>
@@ -508,7 +511,7 @@
     </div>
     <div class="wide" style="grid-column: span 2;">
       <label for="hotelName">Hotel name (optional)</label>
-      <input id="hotelName" placeholder="MARRIOTT" style="text-transform: uppercase;" />
+      <input id="hotelName" aria-label="Hotel or brand name" placeholder="MARRIOTT" style="text-transform: uppercase;" />
     </div>
     <div class="btncell" style="grid-column: span 1;">
       <button class="primary" id="searchBtn" type="submit">Search</button>
@@ -567,10 +570,10 @@
   <div class="results" id="results" style="display: none;">
     <h2>Available properties <button class="ghost" onclick="loadMore()" id="moreBtn" style="display:none;">Show more</button></h2>
     <div class="cmd" id="cmd"></div>
-    <div id="errBox"></div>
+    <div id="errBox" role="alert"></div>
     <table id="hotels" style="display: none;">
       <thead><tr>
-        <th>#</th><th>Hotel</th><th>Rating</th><th>Distance</th><th>Nightly from</th><th></th>
+        <th>#</th><th>Hotel</th><th>Rating</th><th>Distance</th><th>Nightly from, before taxes</th><th></th>
       </tr></thead>
       <tbody id="hotelsBody"></tbody>
     </table>
@@ -588,8 +591,8 @@
 </div>
 
 <div class="modal-bg" id="modalBg" onclick="closeModal(event)">
-  <div class="modal" onclick="event.stopPropagation()">
-    <button class="close" onclick="closeModal()">×</button>
+  <div class="modal" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" type="button" aria-label="Close" onclick="closeModal()">×</button>
     <h3 id="modalTitle">Hotel</h3>
     <div id="modalBody"></div>
   </div>
@@ -598,7 +601,7 @@
 <!-- Booking modal -->
 <div class="modal-bg" id="bookBg" onclick="closeBook(event)">
   <div class="modal" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
-    <button class="close" onclick="closeBook()">×</button>
+    <button class="close" type="button" aria-label="Close" onclick="closeBook()">×</button>
     <h3 id="bookTitle">Reserve</h3>
     <div id="bkStay" class="stay-bar"></div>
 
@@ -693,13 +696,13 @@
         <div class="review-title">Reservation review</div>
         <div id="bookSteps"></div>
       </div>
-      <div id="bookResult"></div>
+      <div id="bookResult" aria-live="polite"></div>
 
       <div class="btn-row">
         <button class="primary" id="bkPreviewBtn" type="submit">Review reservation</button>
         <button class="primary gold" id="bkConfirmBtn" type="button" style="display:none;" onclick="confirmBooking()">Confirm reservation</button>
       </div>
-      <p class="warn-note">Nothing is charged or reserved until you confirm. Review shows the exact reservation instructions first.</p>
+      <p class="warn-note">Nothing is charged or reserved until you confirm, and your card details leave this page only at that moment. Review shows the exact reservation instructions first.</p>
 
       <!-- Non-refundable acknowledgment overlay -->
       <div id="nrOverlay" class="nr-overlay" style="display: none;">
@@ -1127,7 +1130,7 @@
     const rows = [
       ["Address", prettify(h.address) || "—"],
       ["Distance", h.distance ? h.distance.replace("MI", "miles").toLowerCase() + " from city reference point" : "—"],
-      ["From", `${h.currency} ${h.rate.toFixed(2)} per night`],
+      ["From", `${h.currency} ${h.rate.toFixed(2)} per night before taxes and hotel fees`],
       ["Stay", `${document.getElementById("checkin").value} → ${document.getElementById("checkout").value}`],
     ];
     const grid = el("div", { class: "hc-grid" });
@@ -1148,17 +1151,60 @@
     wrap.appendChild(btnRow);
 
     body.appendChild(wrap);
-    document.getElementById("modalBg").style.display = "flex";
+    openDialog("modalBg");
+  }
+
+  // ── Dialog focus: move focus in on open, keep Tab inside, return it on close ──
+  let dialogReturn = null;
+  function openDialog(bgId) {
+    dialogReturn = document.activeElement;
+    const bg = document.getElementById(bgId);
+    bg.style.display = "flex";
+    const close = bg.querySelector(".close");
+    if (close) close.focus();
+  }
+  function closeDialog(bgId) {
+    const bg = document.getElementById(bgId);
+    if (bg.style.display !== "flex") return;
+    bg.style.display = "none";
+    if (dialogReturn && document.contains(dialogReturn)) dialogReturn.focus();
+    dialogReturn = null;
+  }
+  function trapTab(e) {
+    const bg = [...document.querySelectorAll(".modal-bg")].find(b => b.style.display === "flex");
+    if (!bg) return;
+    const items = [...bg.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+      .filter(n => !n.disabled && n.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  // ── Price display: the stay total with taxes leads; hotel fees are disclosed ──
+  const FEE_NOTE = "Totals are the hotel's approximate price with taxes. Hotel-imposed fees, such as a resort " +
+    "or destination fee, are not included; where a hotel charges one, it is paid at the hotel.";
+  function nightsLabel() {
+    const n = stayNights();
+    return `${n} night${n > 1 ? "s" : ""}`;
+  }
+  function priceLines(rt) {
+    const nightly = `${rt.currency} ${rt.nightly.toFixed(2)}`;
+    if (rt.total == null) return [["rc-nightly", nightly], ["rc-total", "per night before taxes"],
+                                  ["rc-total", "stay total not supplied by the hotel"]];
+    return [["rc-nightly", `${rt.currency} ${rt.total.toFixed(2)}`],
+            ["rc-total", `total for ${nightsLabel()}, taxes included (approx.)`],
+            ["rc-total", `${nightly} per night before taxes`]];
   }
 
   function openModal(title, body) {
     document.getElementById("modalTitle").textContent = title;
     document.getElementById("modalBody").textContent = body;
-    document.getElementById("modalBg").style.display = "flex";
+    openDialog("modalBg");
   }
   function closeModal(e) {
     if (e && e.target.closest(".modal") && !e.target.classList.contains("close")) return;
-    document.getElementById("modalBg").style.display = "none";
+    closeDialog("modalBg");
   }
 
   // ── Booking ─────────────────────────────────────────────────────────
@@ -1214,7 +1260,7 @@
     document.getElementById("bkPreviewBtn").textContent = "Review reservation";
     document.getElementById("bookForm").style.display = "none";
     document.getElementById("ratePicker").style.display = "block";
-    document.getElementById("bookBg").style.display = "flex";
+    openDialog("bookBg");
     loadRates();
   }
 
@@ -1253,7 +1299,7 @@
     list.textContent = "";
     const nights = stayNights();
     for (const rt of rates) {
-      const card = el("div", { class: "rate-card" });
+      const card = el("div", { class: "rate-card", role: "button", tabindex: "0", "aria-pressed": "false" });
       const left = el("div");
       left.appendChild(el("div", { class: "rc-room" }, prettify(rt.room || rt.plan || "Room")));
       const meta = [rt.meals ? prettify(rt.meals) : null,
@@ -1265,33 +1311,39 @@
           : "Non-refundable"));
       card.appendChild(left);
       const right = el("div", { class: "rc-price" });
-      right.appendChild(el("div", { class: "rc-nightly" }, `${rt.currency} ${rt.nightly.toFixed(2)}`));
-      right.appendChild(el("div", { class: "rc-total" }, "per night"));
-      if (rt.total != null) right.appendChild(el("div", { class: "rc-total" },
-        `${rt.currency} ${rt.total.toFixed(2)} total incl. taxes`));
+      for (const [cls, text] of priceLines(rt)) right.appendChild(el("div", { class: cls }, text));
       card.appendChild(right);
       card.addEventListener("click", () => selectRate(rt, card));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectRate(rt, card); }
+      });
       list.appendChild(card);
     }
+    list.appendChild(el("div", { class: "fee-note" }, FEE_NOTE));
   }
 
   function selectRate(rt, card) {
     chosenRate = rt;
     nonrefAck = false;
-    [...document.querySelectorAll(".rate-card")].forEach(c => c.classList.remove("selected"));
+    [...document.querySelectorAll(".rate-card")].forEach(c => {
+      c.classList.remove("selected");
+      c.setAttribute("aria-pressed", "false");
+    });
     card.classList.add("selected");
+    card.setAttribute("aria-pressed", "true");
     document.getElementById("rateList").classList.add("collapsed");
     const terms = document.getElementById("rateTerms");
     terms.textContent = "";
     terms.appendChild(el("div", { class: "rt-title" }, "Your selection"));
     terms.appendChild(el("div", { style: { fontWeight: "400" } }, prettify(rt.room || rt.plan || "")));
     terms.appendChild(el("div", { style: { marginTop: "2px" } }, stayLine()));
+    terms.appendChild(el("div", { style: { marginTop: "2px", fontWeight: "600" } },
+      rt.total != null
+        ? `${rt.currency} ${rt.total.toFixed(2)} total for ${nightsLabel()}, taxes included (approx.)`
+        : "The hotel did not supply a stay total; taxes are extra"));
     terms.appendChild(el("div", { style: { color: "var(--ash)", marginTop: "2px" } },
-      `${rt.currency} ${rt.nightly.toFixed(2)} per night × ${stayNights()} night${stayNights() > 1 ? "s" : ""}`));
-    if (rt.total != null) {
-      terms.appendChild(el("div", { style: { marginTop: "2px" } },
-        `${rt.currency} ${rt.total.toFixed(2)} total incl. taxes`));
-    }
+      `${rt.currency} ${rt.nightly.toFixed(2)} per night before taxes × ${nightsLabel()}`));
+    terms.appendChild(el("div", { class: "fee-note", style: { marginTop: "4px" } }, FEE_NOTE));
     terms.appendChild(el("div", { style: { marginTop: "4px", color: rt.refundable ? "var(--ok)" : "var(--err)" } },
       rt.refundable
         ? "Refundable — free cancellation " + (rt.cancel_policy ? rt.cancel_policy.toLowerCase() : "per rate rules")
@@ -1314,10 +1366,11 @@
   }
   function closeBook(e) {
     if (e && e.target.closest(".modal") && !e.target.classList.contains("close")) return;
-    document.getElementById("bookBg").style.display = "none";
+    closeDialog("bookBg");
   }
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { closeBook(); closeModal(); }
+    if (e.key === "Tab") trapTab(e);
   });
 
 
@@ -1378,6 +1431,23 @@
     }
   });
 
+  // Review never sends the card, so the checks the engine would make run here first.
+  function checkCardLocally() {
+    const digits = ccDigits();
+    const m = parseInt(document.getElementById("bkExpM").value, 10);
+    const y = parseInt(document.getElementById("bkExpY").value, 10);
+    if (!m || isNaN(y)) throw new Error("please choose the card's expiry month and year");
+    if (digits.length < 13 || digits.length > 19 || !luhnOk(digits))
+      throw new Error("please check the card number");
+    const vendor = document.getElementById("bkVendor").value;
+    const seen = detectVendor(digits);
+    if (seen && seen !== vendor)
+      throw new Error(`this card number looks like a ${CARD_NAMES[seen]}, not a ${CARD_NAMES[vendor]}`);
+    const now = new Date();
+    if (2000 + y < now.getFullYear() || (2000 + y === now.getFullYear() && m < now.getMonth() + 1))
+      throw new Error("this card has expired");
+  }
+
   function bookPayload(dryRun) {
     if (!chosenRate) throw new Error("Pick a room & rate first.");
     const resolved = resolveCity(document.getElementById("city").value);
@@ -1407,12 +1477,13 @@
       dry_run: dryRun,
     };
     if (gtype === "CC") {
-      if (!document.getElementById("bkExpM").value || !document.getElementById("bkExpY").value)
-        throw new Error("please choose the card's expiry month and year");
-      p.cc_vendor = document.getElementById("bkVendor").value;
-      p.cc_number = ccDigits();
-      p.cc_exp_month = parseInt(document.getElementById("bkExpM").value, 10);
-      p.cc_exp_year = parseInt(document.getElementById("bkExpY").value, 10);
+      checkCardLocally();
+      if (!dryRun) {
+        p.cc_vendor = document.getElementById("bkVendor").value;
+        p.cc_number = ccDigits();
+        p.cc_exp_month = parseInt(document.getElementById("bkExpM").value, 10);
+        p.cc_exp_year = parseInt(document.getElementById("bkExpY").value, 10);
+      }
     }
     return p;
   }
@@ -1503,8 +1574,8 @@
         const rt = data.rate || chosenRate;
         if (rt) {
           res.appendChild(el("div", { class: "warn-note", style: { textAlign: "center" } },
-            `${rt.currency} ${rt.nightly.toFixed(2)}/night × ${stayNights()} night(s)` +
-            (rt.total != null ? ` — ${rt.currency} ${rt.total.toFixed(2)} total incl. taxes` : "") +
+            (rt.total != null ? `${rt.currency} ${rt.total.toFixed(2)} total incl. taxes (approx.) · ` : "") +
+            `${rt.currency} ${rt.nightly.toFixed(2)}/night before taxes × ${nightsLabel()}` +
             (rt.refundable
               ? ` · refundable${rt.cancel_policy ? " (" + rt.cancel_policy.toLowerCase() + ")" : ""}`
               : " · non-refundable")));
