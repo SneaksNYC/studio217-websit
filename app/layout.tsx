@@ -17,11 +17,11 @@ const textFont = Source_Serif_4({
 export const metadata: Metadata = {
   metadataBase: new URL('https://studio217.ai'),
   title: {
-    default: 'STUDIO217 - AI Automation & Customer Service for Travel',
-    template: '%s | STUDIO217',
+    default: 'Studio217: AI automation and customer service for travel',
+    template: '%s | Studio217',
   },
   description:
-    'STUDIO217 is an AI automation agency based in NYC that builds AI-powered customer service tools for travel agencies and tour operators. We build what we use ourselves.',
+    'Studio217 is an AI automation agency based in NYC that builds AI-powered customer service tools for travel agencies and tour operators. We build what we use ourselves.',
   keywords: [
     'AI automation agency',
     'AI customer service',
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     'AI chatbot travel',
     'NYC AI agency',
   ],
-  authors: [{ name: 'STUDIO217', url: 'https://studio217.ai' }],
-  creator: 'STUDIO217',
-  publisher: 'STUDIO217',
+  authors: [{ name: 'Studio217', url: 'https://studio217.ai' }],
+  creator: 'Studio217',
+  publisher: 'Studio217',
   robots: {
     index: true,
     follow: true,
@@ -51,22 +51,22 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://studio217.ai',
-    siteName: 'STUDIO217',
-    title: 'STUDIO217 - AI Automation & Customer Service for Travel',
+    siteName: 'Studio217',
+    title: 'Studio217: AI automation and customer service for travel',
     description:
-      'STUDIO217 is an AI automation Agency based in NYC that builds AI-powered automation and customer service tools for travel agencies and tour operators. We build what we use ourselves.',
+      'Studio217 is an AI automation agency based in NYC that builds AI-powered automation and customer service tools for travel agencies and tour operators. We build what we use ourselves.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'STUDIO217 - AI Automation & Customer Service for Travel',
+    title: 'Studio217: AI automation and customer service for travel',
     description:
-      'STUDIO217 builds AI-powered tools for travel agencies and tour operators. Built by practitioners, for practitioners.',
+      'Studio217 builds AI-powered tools for travel agencies and tour operators. Built by practitioners, for practitioners.',
     creator: '@STUDIO217ai',
   },
 }
 
 const ORG_DESCRIPTION =
-  'STUDIO217 is an AI automation agency in New York, NY that builds AI automation and customer service tools for travel agencies and tour operators.'
+  'Studio217 is an AI automation agency in New York, NY that builds AI automation and customer service tools for travel agencies and tour operators.'
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -74,7 +74,7 @@ const structuredData = {
     {
       '@type': 'Organization',
       '@id': 'https://studio217.ai/#organization',
-      name: 'STUDIO217',
+      name: 'Studio217',
       url: 'https://studio217.ai/',
       description: ORG_DESCRIPTION,
       foundingDate: '2023',
@@ -103,7 +103,7 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': 'https://studio217.ai/#website',
       url: 'https://studio217.ai/',
-      name: 'STUDIO217',
+      name: 'Studio217',
       inLanguage: 'en-US',
       publisher: { '@id': 'https://studio217.ai/#organization' },
     },

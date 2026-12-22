@@ -1,6 +1,6 @@
 import Logo from './Logo'
 
-type Page = 'home' | 'about'
+type Page = 'home' | 'about' | 'other'
 
 const CONTACT_EMAIL = 'hello@studio217.ai'
 
@@ -54,7 +54,7 @@ export function SiteFooter() {
         <ul className="footer-links" aria-label="Footer">
           <li>
             <a className="text-link" href="/about">
-              About STUDIO217
+              About Studio217
             </a>
           </li>
           <li>
@@ -69,7 +69,7 @@ export function SiteFooter() {
           </li>
         </ul>
         <div className="footer-meta">
-          <span>© 2026 STUDIO217</span>
+          <span>© 2026 Studio217</span>
           <span>New York</span>
         </div>
       </div>

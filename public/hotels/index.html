@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow" />
   <meta name="description" content="Book hotels worldwide with Studio217 Travel. Live rates, your card guarantees the room directly with the hotel." />
-  <title>STUDIO217 Travel — Hotel Reservations</title>
+  <title>Hotel reservations | Studio217 Travel</title>
   <link rel="canonical" href="https://studio217.ai/hotels" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="STUDIO217" />
-  <meta property="og:title" content="STUDIO217 Travel — Hotel Reservations" />
+  <meta property="og:site_name" content="Studio217" />
+  <meta property="og:title" content="Hotel reservations | Studio217 Travel" />
   <meta property="og:description" content="Book hotels worldwide with Studio217 Travel. Live rates, your card guarantees the room directly with the hotel." />
   <meta property="og:url" content="https://studio217.ai/hotels" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:image" content="https://studio217.ai/opengraph-image" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="STUDIO217 Travel — Hotel Reservations" />
+  <meta name="twitter:title" content="Hotel reservations | Studio217 Travel" />
   <meta name="twitter:description" content="Book hotels worldwide with Studio217 Travel. Live rates, your card guarantees the room directly with the hotel." />
   <meta name="twitter:image" content="https://studio217.ai/opengraph-image" />
   <script type="application/ld+json">
@@ -26,7 +26,7 @@
         "@type": "WebPage",
         "@id": "https://studio217.ai/hotels#webpage",
         "url": "https://studio217.ai/hotels",
-        "name": "STUDIO217 Travel — Hotel Reservations",
+        "name": "Hotel reservations | Studio217 Travel",
         "description": "Book hotels worldwide with Studio217 Travel. Live rates, your card guarantees the room directly with the hotel.",
         "inLanguage": "en-US",
         "isPartOf": { "@id": "https://studio217.ai/#website" },
@@ -55,14 +55,14 @@
       {
         "@type": "Organization",
         "@id": "https://studio217.ai/#organization",
-        "name": "STUDIO217",
+        "name": "Studio217",
         "url": "https://studio217.ai/"
       },
       {
         "@type": "WebSite",
         "@id": "https://studio217.ai/#website",
         "url": "https://studio217.ai/",
-        "name": "STUDIO217"
+        "name": "Studio217"
       }
     ]
   }
@@ -704,7 +704,7 @@
 
 <!-- ─── Password gate ─── -->
 <div id="gate" style="display:none">
-  <div class="logo">STUDIO217</div>
+  <div class="logo">Studio217</div>
   <div class="sub">Private Reservations</div>
   <form onsubmit="event.preventDefault(); tryUnlock();">
     <input id="gateInput" type="password" autocapitalize="characters" autocomplete="off" placeholder="••••••" autofocus />
@@ -786,7 +786,7 @@
   </section>
 
   <section class="promise">
-    <div><b data-n="i.">Live, not cached</b>Rates and rooms come straight from the hotels' reservation systems.</div>
+    <div><b data-n="i.">Live rates</b>Rates and rooms come straight from the hotels' reservation systems.</div>
     <div><b data-n="ii.">Pay at the hotel</b>Your card guarantees the room. The hotel charges it under the rate's conditions.</div>
     <div><b data-n="iii.">A desk in Brooklyn</b>Every confirmation is copied to our travel desk in Brooklyn, and a reply reaches a person.</div>
   </section>
@@ -1360,8 +1360,8 @@
     const n = (data.hotels || []).length;
     const unparsed = data.unparsed_lines || 0;
     countEl.textContent = unparsed > 0
-      ? `${n} properties found`
-      : (n > 0 ? `${n} properties found` : "");
+      ? `${n} ${n === 1 ? "property" : "properties"} found`
+      : (n > 0 ? `${n} ${n === 1 ? "property" : "properties"} found` : "");
 
     const tbody = document.getElementById("hotelsBody");
     if (!append) tbody.textContent = "";
@@ -1373,7 +1373,7 @@
         tr.appendChild(el("td", {}, h.line));
         const nameTd = el("td", {});
         const nameLine = el("div", {}, h.name);
-        if (h.deal) nameLine.appendChild(el("span", { class: "deal-badge" }, "STUDIO217 RATE"));
+        if (h.deal) nameLine.appendChild(el("span", { class: "deal-badge" }, "Studio217 rate"));
         nameTd.appendChild(nameLine);
         if (h.address) nameTd.appendChild(el("div", { style: { color: "var(--ash)", fontSize: "12px" } }, h.address));
         tr.appendChild(nameTd);
@@ -1419,7 +1419,7 @@
       starRow.appendChild(el("span", { class: "hc-starnum" }, `${h.rating.toFixed(1)} / 5`));
       wrap.appendChild(starRow);
     }
-    if (h.deal) wrap.appendChild(el("div", { class: "hc-deal" }, "STUDIO217 RATE — negotiated rate applied automatically when you reserve"));
+    if (h.deal) wrap.appendChild(el("div", { class: "hc-deal" }, "Studio217 rate — negotiated rate applied automatically when you reserve"));
 
     const rows = [
       ["Address", prettify(h.address) || "—"],

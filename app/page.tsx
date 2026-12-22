@@ -54,7 +54,7 @@ export default function Home() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <h1 id="hero-title">We build what we use ourselves.</h1>
-              <p className="hero-lead slab">STUDIO217 is a New York agency for customer experience, AI tools and growth.</p>
+              <p className="hero-lead slab">Studio217 is a New York agency for customer experience, AI tools and growth.</p>
               <div className="hero-actions">
                 <a className="button" href="#contact">
                   Start a project
@@ -122,7 +122,7 @@ export default function Home() {
                 </p>
               </blockquote>
               <figcaption>
-                <cite>— STUDIO217 Client</cite>
+                <cite>Studio217 client</cite>
               </figcaption>
             </figure>
           </div>

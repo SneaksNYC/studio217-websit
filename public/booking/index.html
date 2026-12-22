@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>STUDIO217 — Private Reservations</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Private reservations | Studio217</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="stylesheet" href="/fonts/fonts.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -441,7 +441,7 @@
     header { background: var(--coffee); color: #FFFFFF; }
     header .brand, header .brand em, header .sub, header button.ghost, header button.ghost:hover { color: #FFFFFF; }
     header .status, header button.ghost { border-color: rgba(255, 255, 255, 0.7); }
-    header .status:not(.bad) { color: #FFFFFF; }
+    header .status:not(.bad) { color: #FFFFFF; background: transparent; }
     header :focus-visible { outline-color: #FFFFFF; }
     #gate .gate-logo { display: block; height: 34px; width: auto; margin: 0 auto; }
     .skip-link { position: absolute; left: -9999px; top: 0; z-index: 1000; padding: 10px 16px; background: var(--ink); color: #FFFFFF; font-weight: 600; }
@@ -1071,7 +1071,7 @@
     const unparsed = data.unparsed_lines || 0;
     countEl.textContent = unparsed > 0
       ? `${n} properties shown · ${unparsed} unparsed (see technical response)`
-      : (n > 0 ? `${n} properties found` : "");
+      : (n > 0 ? `${n} ${n === 1 ? "property" : "properties"} found` : "");
 
     const tbody = document.getElementById("hotelsBody");
     if (!append) tbody.textContent = "";
@@ -1084,7 +1084,7 @@
         tr.appendChild(el("td", {}, h.line));
         const nameTd = el("td", {});
         const nameLine = el("div", {}, h.name);
-        if (h.deal) nameLine.appendChild(el("span", { class: "deal-badge" }, "STUDIO217 RATE"));
+        if (h.deal) nameLine.appendChild(el("span", { class: "deal-badge" }, "Studio217 rate"));
         nameTd.appendChild(nameLine);
         if (h.address) nameTd.appendChild(el("div", { style: { color: "var(--ash)", fontSize: "12px" } }, h.address));
         tr.appendChild(nameTd);
@@ -1130,7 +1130,7 @@
       starRow.appendChild(el("span", { class: "hc-starnum" }, `${h.rating.toFixed(1)} / 5`));
       wrap.appendChild(starRow);
     }
-    if (h.deal) wrap.appendChild(el("div", { class: "hc-deal" }, "STUDIO217 RATE — negotiated rate applied automatically when you reserve"));
+    if (h.deal) wrap.appendChild(el("div", { class: "hc-deal" }, "Studio217 rate — negotiated rate applied automatically when you reserve"));
 
     const rows = [
       ["Address", prettify(h.address) || "—"],
