@@ -53,7 +53,16 @@ const nextConfig = {
       { source: '/ops-6831ad7fe284/:path*', headers: [opsPolicy, noindex] },
       { source: '/dates-c5a69c7e1fa5', headers: [datesPolicy, noindex] },
       { source: '/dates-c5a69c7e1fa5/:path*', headers: [datesPolicy, noindex] },
-      { source: '/test', headers: [noindex] },
+    ]
+  },
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.studio217.ai' }],
+        destination: 'https://studio217.ai/:path*',
+        permanent: true,
+      },
     ]
   },
   async rewrites() {

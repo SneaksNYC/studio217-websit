@@ -169,6 +169,7 @@
     main{padding:22px 16px 60px}
     dl.facts{grid-template-columns:1fr}
   }
+  .stale{ margin: 0 0 10px; padding: 9px 12px; border-left: 3px solid var(--red); background: var(--red-soft); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -216,16 +217,23 @@
     const hash = await sha256Hex(input.value.replace(/[\s-]/g, "").toUpperCase());
     document.getElementById("gateErr").textContent = "Checking…";
     await engineDiscovered;
-    let ok = false;
+    let ok = false, session = null;
     try{
-      const r = await fetch(API + "/api/ops/comments", {headers: {"x-s217-key": hash}});
+      const r = await fetch(API + "/api/login", {method: "POST", headers: {"x-s217-key": hash}});
       ok = r.ok;
+      if (ok) session = (await r.json()).session || hash;
+      if (r.status === 429){ gateFail("Too many attempts — try again in 15 minutes."); return; }
+      if (ok){
+        const board = await fetch(API + "/api/ops/comments", {headers: {"x-s217-key": session}});
+        if (board.status === 403){ gateFail("This code does not open the ops board."); return; }
+        ok = board.ok;
+      }
       if (!ok && r.status !== 401 && r.status !== 403){
         gateFail("Engine offline — try again in a minute."); return;
       }
     }catch(_e){ gateFail("Engine unreachable — try again in a minute."); return; }
     if (ok){
-      sessionStorage.setItem(GATE_KEY, hash);
+      sessionStorage.setItem(GATE_KEY, session);
       unlock();
     } else {
       gateFail("Incorrect code");
@@ -243,9 +251,15 @@
     const h = sessionStorage.getItem(GATE_KEY);
     return h ? {"x-s217-key": h} : {};
   }
-  function apiFetch(path, opts = {}){
+  async function apiFetch(path, opts = {}){
     opts.headers = Object.assign({}, opts.headers || {}, keyHeaders());
-    return fetch(API + path, opts);
+    const r = await fetch(API + path, opts);
+    if (r.status === 401 && started){   // session expired or code removed
+      sessionStorage.removeItem(GATE_KEY);
+      saveDrafts();
+      location.reload();
+    }
+    return r;
   }
   const engineDiscovered = (async function(){
     const candidates = [];
@@ -292,6 +306,18 @@
     return n;
   };
 
+  // Unsent comments survive a board refresh and a new sign-in.
+  const DRAFTS_KEY = "s217_ops_drafts";
+  function readDrafts(){
+    try{ return JSON.parse(sessionStorage.getItem(DRAFTS_KEY)) || {}; }catch(_e){ return {}; }
+  }
+  function saveDrafts(){
+    const typed = [...document.querySelectorAll("textarea[data-project]")]
+      .filter(t => t.value.trim()).map(t => [t.dataset.project, t.value]);
+    if (typed.length) sessionStorage.setItem(DRAFTS_KEY, JSON.stringify(Object.fromEntries(typed)));
+    else sessionStorage.removeItem(DRAFTS_KEY);
+  }
+
   let lastPayload = "";
   let currentTab = "overview";
   let allComments = [];
@@ -325,6 +351,7 @@
     document.getElementById("updatedTxt").textContent = "Board updated " + (board.updated || "—");
     const navG = document.getElementById("navGroups");
     const main = document.getElementById("main");
+    if (main.childElementCount) saveDrafts();
     navG.textContent = ""; main.textContent = "";
 
     const navBtn = (id, label, tone, badge) => {
@@ -396,7 +423,10 @@
       if (p.facts && p.facts.length){
         const d = el("div", "sub"); d.append(el("h3", null, "Operational facts"));
         const dl = el("dl", "facts");
-        p.facts.forEach(([k, v]) => dl.append(el("dt", null, k), el("dd", null, v)));
+        p.facts.forEach(f => {   // [label, value], or {t: text} for a fact without a label
+          const [k, v] = Array.isArray(f) ? f : ["Note", f.t];
+          dl.append(el("dt", null, k), el("dd", null, v));
+        });
         d.append(dl); s.append(d);
       }
       if (p.pending && p.pending.length){
@@ -412,21 +442,22 @@
     show(currentTab, true);
   }
 
-  // Latest decision per (project, item text) — later entries win.
-  function decisionsMap(){
-    const m = {};
-    allComments.filter(c => c.kind === "decision")
-      .forEach(c => { m[c.project + "||" + c.item] = c; });
-    return m;
+  // Latest decision on an item. Decisions made before items had ids match by wording.
+  function decisionFor(project, i){
+    return allComments.filter(c => c.kind === "decision" && c.project === project
+      && (c.item_id ? c.item_id === i.id : c.item === i.t)).pop();
   }
 
   function pendLi(i, projectId){
     const li = el("li", i.crit ? "crit" : null);
     const o = el("span", "owner" + (i.owner === "Foster" ? " foster" : ""), i.owner);
     li.append(o, document.createTextNode(i.t));
-    const dec = decisionsMap()[(projectId || "general") + "||" + i.t];
+    const dec = decisionFor(projectId || "general", i);
     const row = el("div", "decide");
-    if (dec){
+    const reworded = dec && dec.rev && dec.rev !== i.rev;
+    if (reworded) row.append(el("span", "decnote",
+      "You " + dec.decision + " an earlier wording: “" + dec.item + "”"));
+    if (dec && !reworded){
       row.append(el("span", "decchip " + (dec.decision === "approved" ? "ok" : "no"),
         (dec.decision === "approved" ? "✓ Approved" : "✗ Denied")));
       row.append(el("span", "decnote",
@@ -436,8 +467,8 @@
       const ok = el("button", "ok", "✓ Approve");
       const no = el("button", "no", "✗ Deny");
       const msg = el("span", "decnote", "");
-      ok.onclick = () => sendDecision(projectId, i.t, "approved", ok, no, msg);
-      no.onclick = () => sendDecision(projectId, i.t, "denied", ok, no, msg);
+      ok.onclick = () => sendDecision(projectId, i, "approved", ok, no, msg);
+      no.onclick = () => sendDecision(projectId, i, "denied", ok, no, msg);
       row.append(ok, no, msg);
     }
     li.append(row);
@@ -451,8 +482,12 @@
       const r = await apiFetch("/api/ops/decision", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({project: projectId || "general", item, decision}),
+        body: JSON.stringify({project: projectId || "general", item_id: item.id, rev: item.rev, decision}),
       });
+      if (r.status === 409){
+        msg.textContent = "This item was just reworded. Loading the new wording…";
+        lastPayload = ""; setTimeout(() => refresh(true), 1500); return;
+      }
       if (!r.ok) throw new Error("HTTP " + r.status);
       lastPayload = ""; refresh(true);
     }catch(e){
@@ -464,6 +499,9 @@
   function checkinChart(stats){
     const d = el("div", "sub");
     d.append(el("h3", null, "Daily check-ins — pass / fail (live)"));
+    if (stats.stale) d.append(el("p", "stale", stats.as_of
+      ? "These numbers are old: the check-in agent last wrote to its log on " + stats.as_of.replace("T", " at ") + "."
+      : "These numbers may be old: the check-in agent's log could not be read."));
     const line = el("p", "statline");
     line.append(document.createTextNode("Last 7 days: "));
     const bp = el("b", "okv", String(stats.week_pass)); line.append(bp, document.createTextNode(" passed · "));
@@ -517,6 +555,8 @@
     });
     const form = el("div", "cform");
     const ta = el("textarea"); ta.placeholder = "Leave a comment for Foster…";
+    ta.dataset.project = projectId;
+    ta.value = readDrafts()[projectId] || "";
     const row = el("div", "row");
     const btn = el("button", null, "Send comment");
     const msg = el("span", "msg", "");

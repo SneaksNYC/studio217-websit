@@ -741,7 +741,7 @@
       if (r.status === 429) return { error: "Too many attempts — try again in 15 minutes" };
       if (!r.ok) return { error: "Incorrect code" };
       const j = await r.json();
-      return { user: j.user };
+      return { user: j.user, session: j.session };
     } catch (_e) {
       return { error: "Booking engine unreachable — try again shortly" };
     }
@@ -752,7 +752,7 @@
     const res = await verifyKey(hash);
     if (res.user) {
       accessUser = res.user;
-      sessionStorage.setItem(GATE_KEY, hash);
+      sessionStorage.setItem(GATE_KEY, res.session || hash);
       loginRecorded = true;
       unlock();
     } else {
@@ -786,9 +786,14 @@
     const h = sessionStorage.getItem(GATE_KEY);
     return h ? { "x-s217-key": h } : {};
   }
-  function apiFetch(path, opts = {}) {
+  async function apiFetch(path, opts = {}) {
     opts.headers = Object.assign({}, opts.headers || {}, keyHeaders());
-    return fetch(API + path, opts);
+    const r = await fetch(API + path, opts);
+    if (r.status === 401 && sessionStorage.getItem(GATE_KEY)) { // session expired or code removed
+      sessionStorage.removeItem(GATE_KEY);
+      location.reload();
+    }
+    return r;
   }
   async function initEngine() {
     const candidates = [];
@@ -1448,7 +1453,7 @@
       throw new Error("this card has expired");
   }
 
-  function bookPayload(dryRun) {
+  function bookPayload(dryRun, attemptId) {
     if (!chosenRate) throw new Error("Pick a room & rate first.");
     const resolved = resolveCity(document.getElementById("city").value);
     if (!resolved) throw new Error("Destination not recognized — please search again.");
@@ -1474,6 +1479,10 @@
       guests: guestCount(),
       expected_nightly: chosenRate.nightly,
       expected_currency: chosenRate.currency,
+      expected_total: chosenRate.total ?? null,
+      expected_refundable: chosenRate.refundable,
+      expected_cancel_policy: chosenRate.cancel_policy ?? null,
+      attempt_id: attemptId || null,
       dry_run: dryRun,
     };
     if (gtype === "CC") {
@@ -1488,22 +1497,58 @@
     return p;
   }
 
-  async function callBook(dryRun) {
-    const r = await apiFetch(`/api/book`, {
-      method: "POST",
-      headers: {"content-type": "application/json"},
-      body: JSON.stringify(bookPayload(dryRun)),
-    });
-    if (r.status === 422) {
-      const detail = await r.json();
-      const msg = (detail.detail || []).map(d => `${(d.loc || []).slice(1).join(".")}: ${d.msg}`).join("; ");
-      throw new Error(msg || "Validation failed");
+  // The connection can drop while the hotel is still answering. LostAnswer is an
+  // error after which nobody knows yet whether the room was booked.
+  class LostAnswer extends Error {}
+
+  async function callBook(dryRun, attemptId) {
+    const body = JSON.stringify(bookPayload(dryRun, attemptId));
+    let r;
+    try {
+      r = await apiFetch(`/api/book`, { method: "POST", headers: {"content-type": "application/json"}, body });
+    } catch (e) {
+      throw new LostAnswer(e.message);
     }
-    if (!r.ok) {
-      const detail = await r.json().catch(() => ({}));
-      throw new Error(detail.detail || `HTTP ${r.status}`);
+    let data = null;
+    try { data = await r.json(); } catch (_e) {}
+    if (r.ok && data) return data;
+    if (data && Array.isArray(data.detail))
+      throw new Error(data.detail.map(d => `${(d.loc || []).slice(1).join(".")}: ${d.msg}`).join("; ") || "Validation failed");
+    if (data && data.detail) throw new Error(data.detail);
+    if (r.status < 500 && !r.ok) throw new Error(`HTTP ${r.status}`);
+    throw new LostAnswer(`HTTP ${r.status}`);
+  }
+
+  const CHECK_EVERY = 5000, CHECK_FOR = 5 * 60000, NEVER_ARRIVED_AFTER = 30000;
+
+  async function recoverOutcome(attemptId, email) {
+    const started = Date.now();
+    let unknownSince = null;
+    while (Date.now() - started < CHECK_FOR) {
+      await new Promise(done => setTimeout(done, CHECK_EVERY));
+      try {
+        const r = await apiFetch(`/api/book/status/${attemptId}`);
+        if (r.status === 404) {
+          unknownSince = unknownSince || Date.now();
+          if (Date.now() - unknownSince >= NEVER_ARRIVED_AFTER)
+            return { success: false, steps: [{ error: "your request did not reach us" }] };
+          continue;
+        }
+        unknownSince = null;
+        if (!r.ok) continue;
+        const a = await r.json();
+        if (a.state === "booked")
+          return { success: true, locator: a.locator, confirmation_email: email ? { to: email, sent: !!a.email_sent } : null };
+        if (a.state === "failed")
+          return { success: false, steps: a.message ? [{ error: a.message }] : [] };
+        if (a.state === "uncertain") break;
+      } catch (_e) {
+        unknownSince = null;
+        await initEngine(); // the engine may have come back at a new address
+      }
     }
-    return r.json();
+    return { uncertain: true, message: "We could not confirm whether the hotel accepted this booking. " +
+      "Please do not book again. Write to hello@studio217.ai and we will check with the hotel." };
   }
 
   function renderSteps(steps, showRaw) {
@@ -1566,9 +1611,20 @@
     btn.textContent = "Reserving…";
     const res = document.getElementById("bookResult");
     res.textContent = "";
+    const attemptId = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+    const email = document.getElementById("bkEmail").value.trim();
     try {
-      const data = await callBook(false);
-      renderSteps(data.steps, true);
+      const data = await callBook(false, attemptId).catch(async (e) => {
+        if (!(e instanceof LostAnswer)) throw e;
+        btn.textContent = "Checking…";
+        const wait = el("div", { class: "warn-note", role: "status", style: { textAlign: "center" } },
+          "The connection dropped. We are checking whether your room was booked. Please keep this page open.");
+        res.appendChild(wait);
+        const outcome = await recoverOutcome(attemptId, email);
+        wait.remove();
+        return outcome;
+      });
+      renderSteps(data.steps || [], true);
       if (data.success && data.locator) {
         res.appendChild(el("div", { class: "locator-box" }, data.locator));
         const rt = data.rate || chosenRate;
