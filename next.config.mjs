@@ -53,6 +53,8 @@ const nextConfig = {
       { source: '/ops-6831ad7fe284/:path*', headers: [opsPolicy, noindex] },
       { source: '/dates-c5a69c7e1fa5', headers: [datesPolicy, noindex] },
       { source: '/dates-c5a69c7e1fa5/:path*', headers: [datesPolicy, noindex] },
+      { source: '/realestate-323e5caf5ab8', headers: [opsPolicy, noindex] },
+      { source: '/realestate-323e5caf5ab8/:path*', headers: [opsPolicy, noindex] },
     ]
   },
   async redirects() {
@@ -75,6 +77,8 @@ const nextConfig = {
       { source: '/ops-6831ad7fe284', destination: '/ops-6831ad7fe284/index.html' },
       // Private Algerian-dates business brief (unlisted path, gated by access code)
       { source: '/dates-c5a69c7e1fa5', destination: '/dates-c5a69c7e1fa5/index.html' },
+      // Private workspace for a real-estate agent (unlisted path, gated by access code)
+      { source: '/realestate-323e5caf5ab8', destination: '/realestate-323e5caf5ab8/index.html' },
     ]
   },
 }
